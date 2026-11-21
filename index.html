@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="早稲田の現役生と卒業生がいっしょにつくるメディア。Podcast『わせだPod』と連携。">
+<meta name="description" content="早稲田を多面的に見るメディア。普段と違った面から早稲田を覗く。現役生と卒業生で共同運営。Podcast『わせだPod』と連携。">
 <meta property="og:title" content="早稲田B面">
 <meta property="og:description" content="キャンパスのA面には載らない、もうひとつの早稲田。">
 <meta property="og:image" content="covers/cover-01.jpg">
@@ -66,6 +66,7 @@ nav.cat a:not([aria-disabled=true]):hover{color:var(--pink)}
 .cd .jacket img{display:block;width:100%;height:100%}
 .cd.on:hover .disc{transform:translateX(40%) rotate(30deg)}
 .cd.playing .disc{transform:translateX(56%)}
+.cd.on .rot{animation:spin 12s linear infinite}
 .cd.playing .rot{animation:spin 3.2s linear infinite}
 @keyframes spin{from{rotate:0deg}to{rotate:360deg}}
 .cd:not(.on){filter:saturate(.85) brightness(.88)}
@@ -211,14 +212,14 @@ a.bn:hover{transform:translateY(-2px)}
 .stage.intro .cd.on .disc{transform:translateX(0)!important;opacity:0;transition:none}
 .stage.intro .cd.on .jacket{animation:jin 1s cubic-bezier(.2,.8,.2,1) both}
 .stage.reveal .cd.on .disc{transition:transform 1.5s cubic-bezier(.16,.84,.24,1)}
-.stage.reveal .cd.on .rot{animation:spin 1.5s cubic-bezier(.16,.84,.24,1) 1}
+.stage.reveal .cd.on .rot{animation:spin 1.5s cubic-bezier(.16,.84,.24,1) 1,spin 12s linear 1.5s infinite}
 .stage.reveal .cd:not(.on){transition:transform .8s cubic-bezier(.5,.05,.2,1),opacity 1s .5s,filter .6s}
 .stage.intro .cd.on .jacket::after,.stage.reveal .cd.on .jacket::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);background-size:250% 100%;animation:sheen 1.6s .5s ease-out both;pointer-events:none}
 @keyframes jin{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes sheen{from{background-position:120% 0}to{background-position:-60% 0}}
 .now.intro{opacity:0;transform:translateY(8px)}
 .now{transition:opacity .8s .2s,transform .8s .2s}
-@media(prefers-reduced-motion:reduce){.stage.intro .cd.on .jacket,.stage.reveal .cd.on .rot,.stage.intro .cd.on .jacket::after,.stage.reveal .cd.on .jacket::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.stage.intro .cd.on .jacket,.cd.on .rot,.stage.reveal .cd.on .rot,.stage.intro .cd.on .jacket::after,.stage.reveal .cd.on .jacket::after{animation:none}}
 /* OB/OG */
 .obog{background:var(--paper);padding:clamp(40px,6vw,72px) 0;border-top:1px solid color-mix(in srgb,var(--line) 15%,transparent)}
 .obog h2{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.3}
@@ -399,7 +400,6 @@ footer small{grid-column:1/-1;opacity:.6;font-size:12px}
     <h2>早稲田OGOB団体</h2>
     <p>早稲田B面とつながる、卒業生たちの団体です。</p>
     <div class="orgs">
-      <div class="org"><img src="logo/logo-black.svg" alt="早稲田B面" style="width:min(100%,220px)"><span>早稲田を多面的に見るメディア。<br>普段と違った面から早稲田を覗く。</span></div>
       <div class="org"><img src="banners/enjifield-logo-lg.png" alt="エンジフィールド"><span>早稲田ボイスを運営する、早稲田の先輩たちの団体</span></div>
     </div>
   </div>
@@ -411,7 +411,7 @@ footer small{grid-column:1/-1;opacity:.6;font-size:12px}
   <div class="wrap">
     <div>
       <a class="logo" href="#top"><img src="logo/logo-white.svg" alt="早稲田B面"></a>
-      <p>早稲田の現役生と卒業生が、いっしょにつくるメディア。キャンパスのA面には載らない、もうひとつの早稲田を少しずつ。</p>
+      <p>早稲田を多面的に見るメディア。<br>普段と違った面から早稲田を覗く。<br>現役生と卒業生で共同運営。</p>
       <p>Podcastは、早稲田生インタビュー番組『わせだPod』と連携しています。</p>
     </div>
     <ul>
