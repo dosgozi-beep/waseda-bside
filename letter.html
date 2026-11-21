@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おたより・出演希望｜早稲田B面</title>
+<meta name="description" content="早稲田B面・わせだPodへのおたより、出演希望はこちらから。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 番組に手紙を書くときの、少し改まった気持ち。
+   IDEA: 便箋。罫線の入った紙に書いて、封をして送る。
+   PICTURE: 上部の深いブルーグリーンの帯に、封筒とCDのモチーフ。
+   COLOUR+TYPE: トップと同じティール／紙白／ピンク。明朝見出し＋ゴシック本文。
+   LAYOUT: 帯→タブ（おたより／出演希望）→1列のフォーム→送信後の控え。 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f5,#1b1a1f);--ink:light-dark(#171717,#efece6);--sub:light-dark(#66625c,#a9a49c);
+--paper:light-dark(#fffdf8,#24232a);--rule:light-dark(#e6dfd2,#3a3840);--line:light-dark(#171717,#efece6);
+--accent:light-dark(#c2475a,#f0939c);--hero:#1f4b53;--hero2:#173c43;--hink:#f5f0e7;--pink:#f2a5aa;--mint:#a6d6da}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+
+.top{background:radial-gradient(120% 120% at 50% 0%,var(--hero) 0 55%,var(--hero2) 100%);color:var(--hink);position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.bar img{height:30px;width:auto;display:block}
+.bar a.back{font-size:13px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:6px;min-height:44px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(44px,6vw,64px)}
+.k{font:12px "Archivo Black",sans-serif;letter-spacing:.1em;color:var(--pink)}
+h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.2;margin:6px 0 10px}
+.hero p{margin:0;color:rgba(245,240,231,.8);font-size:15px;max-width:30em}
+.env{width:clamp(120px,18vw,180px);height:auto}
+.sq{position:absolute;width:var(--z);height:var(--z);background:var(--c);opacity:.25}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:-28px;position:relative;z-index:2;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(20,40,40,.12)}
+.tabs button{border:0;background:none;min-height:52px;border-radius:8px;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3;cursor:pointer;color:var(--sub)}
+.tabs button small{font-size:11px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--hero);color:var(--hink)}
+
+form{margin:28px 0 0;padding:clamp(20px,4vw,40px);background:var(--paper);border:1px solid var(--rule);border-radius:12px;position:relative}
+form::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:12px 0 0 12px;background:linear-gradient(var(--pink) 50%,var(--mint) 50%)}
+.lead{margin:0 0 24px;font-size:14px;color:var(--sub)}
+.f{margin:0 0 22px}
+label,.lg{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.req{color:var(--accent);font-size:12px;margin-left:6px;white-space:nowrap}
+.opt{color:var(--sub);font-size:12px;font-weight:500;margin-left:6px;white-space:nowrap}
+.hint{font-size:12px;color:var(--sub);margin-top:4px}
+input[type=text],input[type=email],select,textarea{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+textarea{min-height:180px;line-height:32px;padding:8px 14px;resize:vertical;background:repeating-linear-gradient(var(--bg) 0 31px,var(--rule) 31px 32px);background-attachment:local}
+input:focus,select:focus,textarea:focus{border-color:var(--hero);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--hero) 20%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:99px;cursor:pointer;background:var(--bg)}
+.chips input{accent-color:var(--hero);width:18px;height:18px;margin:0}
+.chips label:has(input:checked){border-color:var(--hero);background:color-mix(in srgb,var(--hero) 10%,var(--bg))}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;cursor:pointer}
+.chk input{accent-color:var(--hero);width:20px;height:20px;margin:3px 0 0;flex:none}
+.only-guest,.only-letter{display:none}
+form[data-mode=guest] .only-guest,form[data-mode=letter] .only-letter{display:block}
+form[data-mode=guest] .il.only-guest,form[data-mode=letter] .il.only-letter{display:inline}
+.err{color:var(--accent);font-size:13px;margin-top:4px;display:none}
+.f.bad .err{display:block}.f.bad input,.f.bad textarea{border-color:var(--accent)}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:99px;background:var(--hero);color:var(--hink);font-size:16px;font-weight:700;letter-spacing:.06em;cursor:pointer;margin-top:8px}
+.send:hover{background:var(--hero2)}
+.note{font-size:12px;color:var(--sub);margin:14px 0 0;text-align:center}
+
+.done{display:none;margin:28px 0 0;padding:clamp(24px,4vw,40px);background:var(--paper);border:1px solid var(--rule);border-radius:12px;text-align:center}
+.done.show{display:block}
+.done h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,3vw,28px);margin:10px 0 6px}
+.done p{margin:0 auto;max-width:30em;font-size:14px;color:var(--sub)}
+.copy{white-space:pre-wrap;text-align:left;font-size:13px;line-height:1.8;background:var(--bg);border:1px dashed var(--rule);border-radius:8px;padding:14px 16px;margin:18px 0 0;max-height:260px;overflow:auto}
+.dbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.dbtns button,.dbtns a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:none;cursor:pointer}
+.dbtns .pri{background:var(--hero);color:var(--hink);border-color:var(--hero)}
+
+.faq{margin:40px 0 64px}
+.faq h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:22px;margin:0 0 12px}
+details{border-top:1px solid var(--rule);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;font-size:15px;min-height:48px;display:flex;align-items:center}
+details p{margin:0 0 14px;font-size:14px;color:var(--sub)}
+footer{background:var(--hero2);color:var(--hink);padding:28px 0;font-size:12px;text-align:center;opacity:.95}
+footer a{font-weight:700}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.env{display:none}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="sq" style="--z:22px;--c:var(--pink);left:8%;top:22%"></span><span class="sq" style="--z:14px;--c:var(--mint);left:30%;top:12%"></span><span class="sq" style="--z:30px;--c:var(--mint);right:6%;top:60%"></span><span class="sq" style="--z:16px;--c:var(--pink);right:24%;top:18%"></span>
+  <div class="bar"><a href="index.html"><img src="logo/logo-white.svg" alt="早稲田B面"></a><a class="back" href="index.html">← トップへ戻る</a></div>
+  <div class="wrap hero">
+    <div>
+      <div class="k">LETTERS</div>
+      <h1>おたより・出演希望</h1>
+      <p>わせだPodの感想、聞いてみたいこと、取り上げてほしい話題。そして「自分も話してみたい」という早稲田の人を待っています。</p>
+    </div>
+    <svg class="env" viewBox="0 0 180 140" aria-hidden="true">
+      <circle cx="122" cy="58" r="46" fill="#e9edf0"/><circle cx="122" cy="58" r="46" fill="none" stroke="#c9d0d9" stroke-width="2"/><circle cx="122" cy="58" r="10" fill="#1f4b53"/><circle cx="122" cy="58" r="18" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+      <rect x="10" y="40" width="130" height="90" rx="6" fill="#f5f0e7"/>
+      <path d="M10 46 75 92l65-46" fill="none" stroke="#d9d3c8" stroke-width="2.5"/>
+      <rect x="104" y="98" width="26" height="22" fill="#f2a5aa"/><rect x="108" y="102" width="18" height="14" fill="none" stroke="#fff" stroke-width="1.5"/>
+    </svg>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="送る内容">
+    <button role="tab" id="t-letter" aria-selected="true" data-m="letter">おたより<small>感想・質問・リクエスト</small></button>
+    <button role="tab" id="t-guest" aria-selected="false" data-m="guest">出演希望<small>わせだPodで話してみたい</small></button>
+  </div>
+
+  <form id="f" data-mode="letter" novalidate>
+    <p class="lead only-letter">番組や記事への感想、ゲストへの質問、取り上げてほしいテーマなど、なんでもどうぞ。番組内で読ませていただくことがあります。</p>
+    <p class="lead only-guest">現役生も卒業生も、早稲田にかかわる人ならどなたでも。「こんな話ならできる」くらいの気持ちで大丈夫です。</p>
+
+    <div class="f" id="f-name"><label for="name">お名前・ラジオネーム<span class="req">必須</span></label><input type="text" id="name" autocomplete="nickname" placeholder="例：大隈ガーデンの住人"><div class="err">お名前かラジオネームを入れてください</div></div>
+
+    <div class="f"><span class="lg">早稲田とのかかわり<span class="opt">任意</span></span>
+      <div class="chips" role="radiogroup">
+        <label><input type="radio" name="rel" value="現役生">現役生</label>
+        <label><input type="radio" name="rel" value="卒業生">卒業生</label>
+        <label><input type="radio" name="rel" value="受験生・新入生">受験生・新入生</label>
+        <label><input type="radio" name="rel" value="地域の方">地域の方</label>
+        <label><input type="radio" name="rel" value="その他">その他</label>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="f"><label for="dept">学部・学年／卒業年<span class="opt">任意</span></label><input type="text" id="dept" placeholder="例：商学部2年、2015年卒"></div>
+      <div class="f only-letter"><label for="ep">どの回について？<span class="opt">任意</span></label>
+        <select id="ep"><option value="">番組全体・特定の回ではない</option><option>#0 わせだPod始まります</option><option>#1 湯浅さん（公園）</option><option>#2 吉田さん（つながっている課題）</option><option>#3 土田さん（Precious Plastic）</option><option>#4 三好さん（ロータリーの会）</option><option>#5 北川さん（まっちワーク）</option><option>#6 福田さん（アトム通貨）</option><option>#7 ぼてぃさん（YouTube）</option><option>#8 松浦さん・鴛海さん（田野畑村）</option></select>
+      </div>
+    </div>
+
+    <div class="f only-guest" id="f-theme"><label for="theme">話してみたいテーマ<span class="req">必須</span></label><input type="text" id="theme" placeholder="例：留学から戻って感じたこと、サークル立ち上げの話"><div class="err">テーマをひとことで書いてください</div></div>
+
+    <div class="f" id="f-body"><label for="body"><span class="il only-letter">おたより本文</span><span class="il only-guest">活動内容・自己紹介</span><span class="req">必須</span></label>
+      <textarea id="body" placeholder=""></textarea>
+      <div class="hint only-guest">今やっていること、これまでのこと、聞いてほしいことなどを自由に。</div>
+      <div class="err">本文を書いてください</div></div>
+
+    <div class="f" id="f-mail"><label for="mail">連絡先メールアドレス<span class="opt il only-letter">任意</span><span class="req il only-guest">必須</span></label><input type="email" id="mail" autocomplete="email" placeholder="例：bside@example.com"><div class="hint">返信や出演のご相談にだけ使います。公開はしません。</div><div class="err">返信できるメールアドレスを入れてください</div></div>
+
+    <div class="f only-letter"><label class="chk"><input type="checkbox" id="ok" checked>番組や早稲田B面で、ラジオネームとともに紹介してもかまいません</label></div>
+
+    <button class="send" type="submit"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1" width="16" height="12" rx="2"/><path d="m1.5 2 7.5 6 7.5-6"/></svg><span id="sendLabel">おたよりを送る</span></button>
+    <p class="note">送信した内容は早稲田B面の運営メンバー（現役生・卒業生）が読みます。</p>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#1f4b53"/><path d="m17 29 7 7 15-16" fill="none" stroke="#f5f0e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="doneTitle">内容をまとめました</h2>
+    <p id="doneText"></p>
+    <div class="copy" id="copyBox"></div>
+    <div class="dbtns"><button class="pri" id="copyBtn" type="button">内容をコピー</button><button id="again" type="button">書き直す</button><a href="index.html">トップへ戻る</a></div>
+  </section>
+
+  <section class="faq">
+    <h2>よくある質問</h2>
+    <details><summary>出演するには何が必要ですか？</summary><p>特別な準備はいりません。30分ほど、早稲田での経験や今の活動についてお話を聞かせてください。収録はオンラインでも対応できます。</p></details>
+    <details><summary>卒業生でも出演できますか？</summary><p>もちろんです。早稲田B面は現役生と卒業生が一緒につくるメディアです。卒業後に見えてきた早稲田の話も大歓迎です。</p></details>
+    <details><summary>おたよりは必ず読まれますか？</summary><p>すべて運営メンバーが目を通します。番組で紹介できるものは限られますが、今後のテーマ選びの参考にします。</p></details>
+  </section>
+</main>
+<footer>© 早稲田B面 ・ <a href="index.html">トップへ戻る</a></footer>
+
+<script>
+{
+// 送信先：GoogleフォームやメールなどのURLが決まったらここに設定
+const SEND_URL='';
+const f=document.getElementById('f'),done=document.getElementById('done');
+const $=id=>document.getElementById(id);
+let mode='letter';
+const setMode=m=>{mode=m;f.dataset.mode=m;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+  $('sendLabel').textContent=m==='guest'?'出演を希望する':'おたよりを送る';
+  $('body').placeholder=m==='guest'?'例：環境系のサークルで、廃材からアクセサリーを作っています。始めたきっかけや、卒業後どう続けるかを話してみたいです。':'例：#1を聴いて、公園の見方が変わりました。大隈庭園のベンチで聴き直しています！';
+  document.querySelectorAll('.f.bad').forEach(x=>x.classList.remove('bad'));
+  try{localStorage.setItem('bside-letter-mode',m)}catch(e){}
+};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m);});
+const h=location.hash.replace('#','');
+let saved='';try{saved=localStorage.getItem('bside-letter-mode')||''}catch(e){}
+setMode(h==='guest'||h==='letter'?h:(saved||'letter'));
+
+const val=id=>$(id).value.trim();
+const check=()=>{let ok=true;
+  const need=[['f-name','name'],['f-body','body']];
+  if(mode==='guest')need.push(['f-theme','theme'],['f-mail','mail']);
+  document.querySelectorAll('.f.bad').forEach(x=>x.classList.remove('bad'));
+  need.forEach(([w,i])=>{if(!val(i)){$(w).classList.add('bad');ok=false}});
+  const m=val('mail');if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('f-mail').classList.add('bad');ok=false}
+  const first=document.querySelector('.f.bad input,.f.bad textarea');if(first)first.focus();
+  return ok;};
+const compose=()=>{const rel=(document.querySelector('input[name=rel]:checked')||{}).value||'';
+  const L=[`【${mode==='guest'?'出演希望':'おたより'}】早稲田B面`,`お名前：${val('name')}`];
+  if(rel)L.push(`かかわり：${rel}`);if(val('dept'))L.push(`学部・学年／卒業年：${val('dept')}`);
+  if(mode==='letter'&&val('ep'))L.push(`対象の回：${val('ep')}`);
+  if(mode==='guest')L.push(`話したいテーマ：${val('theme')}`);
+  if(val('mail'))L.push(`連絡先：${val('mail')}`);
+  if(mode==='letter')L.push(`紹介の可否：${$('ok').checked?'紹介OK':'紹介NG'}`);
+  L.push('',val('body'));return L.join('\n');};
+f.addEventListener('submit',e=>{e.preventDefault();if(!check())return;
+  const text=compose();$('copyBox').textContent=text;
+  if(SEND_URL){$('doneTitle').textContent='送信ページを開きます';$('doneText').textContent='開いたページで送信を完了してください。';}
+  else{$('doneTitle').textContent='内容をまとめました';$('doneText').textContent='受付窓口は現在準備中です。下の内容をコピーして保存しておいてください。窓口ができしだい、このページでお知らせします。';}
+  f.style.display='none';done.classList.add('show');done.scrollIntoView({behavior:'smooth',block:'start'});
+  if(SEND_URL){const a=document.createElement('a');a.href=SEND_URL;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
+});
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('copyBox').textContent);$('copyBtn').textContent='コピーしました';}catch(e){const r=document.createRange();r.selectNodeContents($('copyBox'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyBtn').textContent='選択しました。コピーしてください';}setTimeout(()=>$('copyBtn').textContent='内容をコピー',2500);});
+$('again').addEventListener('click',()=>{done.classList.remove('show');f.style.display='';f.scrollIntoView({behavior:'smooth'});});
+}
+</script>
+</body>
+</html>
