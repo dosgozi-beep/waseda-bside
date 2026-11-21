@@ -55,7 +55,7 @@ nav.cat a:not([aria-disabled=true]):hover{color:var(--pink)}
 
 .hero{position:relative;height:clamp(560px,calc(100svh - 112px),860px);display:grid;grid-template-rows:minmax(0,1fr) auto auto}
 .stage{position:relative;touch-action:pan-y}
-.cd{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2 - var(--s) * .14);
+.cd{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
   transition:transform .8s cubic-bezier(.5,.05,.2,1),opacity .6s,filter .6s;border:0;padding:0;background:none;will-change:transform}
 .cd .disc{position:absolute;top:2.5%;left:2.5%;width:95%;height:95%;transition:transform .8s cubic-bezier(.5,.05,.2,1);transform:translateX(30%);filter:drop-shadow(0 12px 22px rgba(0,0,0,.42))}
 .cd .dm{position:absolute;inset:0;border-radius:50%;overflow:hidden;-webkit-mask:radial-gradient(circle closest-side,transparent 0 12.4%,#000 12.8%);mask:radial-gradient(circle closest-side,transparent 0 12.4%,#000 12.8%)}
