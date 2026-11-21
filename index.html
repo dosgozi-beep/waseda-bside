@@ -229,18 +229,21 @@ a.bn:hover{transform:translateY(-2px)}
 .org{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 24px;background:#fff;border:1px solid #E7E1D8;border-radius:10px;color:#1F1A1C}
 .org img{width:min(100%,280px);height:auto;display:block}
 .org span{font-size:13px;color:#5E5558;text-align:center;line-height:1.6}
-.line{background:var(--paper);padding:0 0 clamp(36px,5vw,56px)}
-.lbn{display:flex;align-items:center;gap:clamp(14px,2.4vw,24px);max-width:720px;margin:0 auto;padding:clamp(16px,2.4vw,22px) clamp(18px,3vw,28px);border-radius:14px;background:#06C755;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(6,120,60,.22);transition:transform .25s}
+.line{background:var(--bg);padding:clamp(40px,6vw,72px) 0;border-top:1px solid color-mix(in srgb,var(--line) 15%,transparent)}
+.line .ok{font:12px "Archivo Black",sans-serif;letter-spacing:.08em;color:#06A046}
+.line h2{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.3}
+.line .wrap>p{margin:8px 0 24px;font-size:14px;color:var(--sub)}
+.lbn{display:flex;align-items:center;gap:clamp(12px,2.4vw,24px);max-width:720px;margin:0;padding:clamp(16px,2.4vw,22px) clamp(18px,3vw,28px);border-radius:14px;background:#06C755;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(6,120,60,.22);transition:transform .25s}
 .lbn:hover{transform:translateY(-2px)}
 .lic{flex:none;width:clamp(48px,7vw,64px);height:clamp(48px,7vw,64px);border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center}
 .lic svg{width:72%;height:72%}
 .ltx{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
 .ltx small{font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9}
-.ltx b{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(20px,2.6vw,26px);line-height:1.25}
+.ltx b{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(14px,2.6vw,24px);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ltx span{font-size:13px;opacity:.92}
 .lbtn{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;background:#fff;color:#06A046;font-size:14px;font-weight:700}
 .lbtn svg{width:16px;height:8px}
-@media(max-width:520px){.ltx span{display:none}.lbtn{padding:0 14px}}
+@media(max-width:520px){.lpre{display:none}.ltx b{font-size:18px}.lbtn{padding:0 12px;font-size:13px}.lbtn svg{display:none}.lic{width:40px;height:40px;border-radius:10px}}
 /* jackets */
 .jk{background:radial-gradient(120% 80% at 50% 0%,var(--hero) 0 50%,var(--hero2) 100%);color:var(--hink);padding:clamp(48px,6vw,80px) 0 clamp(56px,7vw,96px)}
 .jhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:12px;border-bottom:4px solid var(--hink)}
@@ -419,9 +422,12 @@ footer small{grid-column:1/-1;opacity:.6;font-size:12px}
 
 <section class="line" aria-label="LINEオープンチャット">
   <div class="wrap">
+    <div class="ok">COMMUNITY</div>
+    <h2>早稲田B面のオープンチャット</h2>
+    <p>読者どうしで話せる場所です。更新のお知らせもここで。</p>
     <a class="lbn" href="https://line.me/ti/g2/qg7mMr5xwGD52Mu9Tqg9JGuTu2gHH7FJaSU-gg?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" aria-label="LINEオープンチャット「早稲田B面」に参加する">
       <span class="lic" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#fff" d="M24 7C13.5 7 5 13.9 5 22.4c0 7.6 6.8 14 15.9 15.2.6.1 1.5.4 1.7.9.2.5.1 1.2.1 1.7l-.3 1.6c-.1.5-.4 1.9 1.7 1 2.1-.9 11.2-6.6 15.3-11.3C42.2 28.4 43 25.5 43 22.4 43 13.9 34.5 7 24 7z"/><g fill="#06C755"><circle cx="16" cy="22.5" r="2.4"/><circle cx="24" cy="22.5" r="2.4"/><circle cx="32" cy="22.5" r="2.4"/></g></svg></span>
-      <span class="ltx"><small>LINE オープンチャット</small><b>早稲田B面</b><span>更新情報を受け取ったり、感想を話したり。</span></span>
+      <span class="ltx"><b><span class="lpre">LINEオープンチャット</span>「早稲田B面」</b></span>
       <span class="lbtn">参加する <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></span>
     </a>
   </div>
