@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="早稲田の現役生と卒業生がいっしょにつくるメディア。Podcast『わせだPod』と連携。">
+<meta property="og:title" content="早稲田B面">
+<meta property="og:description" content="キャンパスのA面には載らない、もうひとつの早稲田。">
+<meta property="og:image" content="covers/cover-01.jpg">
+<title>早稲田B面</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Archivo+Black&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 雑誌の表紙をめくる手ざわり。気取らず、少しだけ裏側をのぞく。
+   IDEA: CDのB面。1枚を大きく見せ、左右の端に次の盤がのぞく。押すとディスクが滑り出て鳴る。
+   PICTURE: 深いブルーグリーンの地に浮かぶ、白い紙のジャケット1枚。
+   COLOUR+TYPE: ディープティール地／紙白／カバーのピンクとミント。見出しは明朝（カバーと同じ）、本文はゴシック。
+   LAYOUT: ヘッダー→ナビ→大きなCD→番号とタイトル→プレーヤー。スクロールで雑誌の特集見開き。 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f5,#1b1a1f);--ink:light-dark(#171717,#efece6);--sub:light-dark(#66625c,#a9a49c);
+--line:light-dark(#171717,#efece6);--accent:light-dark(#c2475a,#f0939c);
+--hero:light-dark(#1f4b53,#132f35);--hero2:light-dark(#173c43,#0e2429);--hink:#f5f0e7;--hsub:rgba(245,240,231,.68);
+--pink:#f2a5aa;--mint:#a6d6da;--stone:#d9d3c8;--paper:light-dark(#f3efe7,#232227)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.mincho{font-family:"Shippori Mincho B1",serif}
+
+/* ===== top band (header + hero) ===== */
+.band{background:radial-gradient(120% 90% at 50% 45%,var(--hero) 0 55%,var(--hero2) 100%);color:var(--hink);position:relative;isolation:isolate;overflow:hidden}
+header .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.menu{width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.logo{display:block;line-height:0}
+.logo img{height:clamp(26px,3.2vw,36px);width:auto}
+.date{justify-self:end;display:flex;align-items:center;gap:8px;font-family:"Archivo Black",sans-serif}
+.date b{font-size:clamp(20px,2.6vw,28px);font-weight:400;line-height:1}
+.date small{font-size:10px;line-height:1.1;font-family:"Zen Kaku Gothic New";font-weight:700}
+nav.cat{border-top:1px solid rgba(245,240,231,.5);border-bottom:1px solid rgba(245,240,231,.5)}
+nav.cat ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(10px,2vw,26px);justify-content:safe center;overflow-x:auto;scrollbar-width:none}
+nav.cat li{flex:none}
+nav.cat a{display:flex;align-items:baseline;gap:4px;padding:11px 0;text-decoration:none;font-family:"Archivo Black",sans-serif;font-size:13px}
+nav.cat a small{font-family:"Zen Kaku Gothic New";font-weight:700;font-size:10px}
+nav.cat a[aria-disabled=true]{opacity:.4}
+nav.cat a:not([aria-disabled=true]):hover{color:var(--pink)}
+
+.mosaic{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.mosaic i{position:absolute;display:block}
+.mosaic svg{position:absolute;inset:0;width:100%;height:100%}
+.mosaic line{stroke:rgba(245,240,231,.22);stroke-width:1;vector-effect:non-scaling-stroke}
+
+.hero{position:relative;height:clamp(560px,calc(100svh - 112px),860px);display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+.stage{position:relative;touch-action:pan-y}
+.cd{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2 - var(--s) * .14);
+  transition:transform .8s cubic-bezier(.5,.05,.2,1),opacity .6s,filter .6s;border:0;padding:0;background:none;will-change:transform}
+.cd .disc{position:absolute;top:2.5%;left:2.5%;width:95%;height:95%;transition:transform .8s cubic-bezier(.5,.05,.2,1);transform:translateX(30%);filter:drop-shadow(0 12px 22px rgba(0,0,0,.42))}
+.cd .dm{position:absolute;inset:0;border-radius:50%;overflow:hidden;-webkit-mask:radial-gradient(circle closest-side,transparent 0 12.4%,#000 12.8%);mask:radial-gradient(circle closest-side,transparent 0 12.4%,#000 12.8%)}
+.cd .rot{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,rgba(232,238,244,.42) 0 23.5%,rgba(255,255,255,.95) 24% 24.8%,rgba(214,222,230,.5) 25.3% 31.5%,#b9c0c8 32% 33.2%,#eceef1 33.7% 35.6%,#cfd4da 36% 100%)}
+.cd .rot i{position:absolute;inset:0;border-radius:50%;background:var(--art) center/cover;-webkit-mask:radial-gradient(circle closest-side,transparent 0 36.4%,#000 36.8% 97.4%,transparent 97.8%);mask:radial-gradient(circle closest-side,transparent 0 36.4%,#000 36.8% 97.4%,transparent 97.8%)}
+.cd .sheen{position:absolute;inset:0;border-radius:50%;mix-blend-mode:screen;background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.38) 28deg,rgba(255,255,255,0) 62deg,rgba(150,200,255,.14) 110deg,rgba(255,255,255,0) 160deg,rgba(255,255,255,.32) 205deg,rgba(255,255,255,0) 242deg,rgba(255,180,215,.14) 295deg,rgba(255,255,255,0) 360deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 0 2px rgba(0,0,0,.08)}
+.cd .jacket{position:absolute;inset:0;background:#eee;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.38),0 6px 14px rgba(0,0,0,.2)}
+.cd .jacket img{display:block;width:100%;height:100%}
+.cd.on:hover .disc{transform:translateX(40%) rotate(30deg)}
+.cd.playing .disc{transform:translateX(56%)}
+.cd.playing .rot{animation:spin 3.2s linear infinite}
+@keyframes spin{from{rotate:0deg}to{rotate:360deg}}
+.cd:not(.on){filter:saturate(.85) brightness(.88)}
+.cd:not(.on):hover{filter:none}
+
+.now{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:16px;width:min(640px,100%);margin:0 auto;padding:6px 16px 0;text-align:center}
+.now .no{font:15px "Archivo Black",sans-serif;letter-spacing:.04em;color:var(--pink)}
+.now h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(20px,2.6vw,28px);line-height:1.4;margin:2px 0 2px;text-wrap:balance}
+.now p{margin:0;font-size:13px;color:var(--hsub)}
+.now .rd{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid}
+.arw{width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,240,231,.7);background:none;display:grid;place-items:center;color:var(--hink)}
+.arw:hover{background:var(--hink);color:var(--hero)}
+
+.player{display:flex;justify-content:center;padding:16px 16px 22px}
+.pbar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;width:min(560px,100%);background:rgba(245,240,231,.1);border:1px solid rgba(245,240,231,.45);border-radius:999px;padding:6px 18px 6px 6px;backdrop-filter:blur(6px)}
+.pbar .pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--hink);color:var(--hero);display:grid;place-items:center}
+.pbar .t{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.pbar .bar{height:4px;background:rgba(245,240,231,.2);border-radius:4px;margin-top:5px;overflow:hidden;cursor:pointer}
+.pbar .bar i{display:block;height:100%;width:0;background:var(--pink)}
+.pbar .tm{font:12px "Archivo Black",sans-serif;white-space:nowrap;color:var(--hsub)}
+.pbar .msg{grid-column:2/4;font-size:12px;line-height:1.5;display:none}
+.pbar.err .msg{display:block}.pbar.err .tm{display:none}
+.pbar .msg a{color:var(--pink)}
+
+/* ===== magazine ===== */
+.mag{background:var(--bg)}
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:clamp(36px,5vw,64px) 0 12px;border-bottom:4px solid var(--line)}
+.masthead h2{margin:0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(40px,7vw,84px);line-height:.9;letter-spacing:-.01em}
+.masthead h2 small{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:.24em;margin-left:.4em;vertical-align:.25em}
+.masthead p{margin:0;font-size:13px;color:var(--sub);text-align:right;line-height:1.6}
+/* bookshelf (image pieces from books/) */
+.case-shelf{margin:40px 0 0;filter:drop-shadow(0 24px 36px rgba(40,25,10,.28))}
+.scap{height:clamp(14px,2.6vw,30px);background:url(books/shelf-top.jpg) 0 0/100% 100%}
+.sbase{height:clamp(12px,2vw,24px);background:url(books/shelf-base.jpg) 0 0/100% 100%}
+.srow{position:relative;background:url(books/shelf-row.jpg) 0 0/100% 100%}
+.sitems{position:absolute;left:6.5%;right:6.5%;bottom:15.2%;display:grid;align-items:end;justify-items:center}
+.book{position:relative;width:var(--bw);aspect-ratio:2/3;border:0;padding:0;background:none;perspective:1000px;cursor:pointer;transform-origin:50% 100%}
+.book:nth-child(4n+2){rotate:-1.6deg}.book:nth-child(4n+3){rotate:1deg}
+.book .bk{position:absolute;inset:0;transform:rotateY(-12deg);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.1,.2,1)}
+.book:hover .bk,.book:focus-visible .bk{transform:rotateY(-2deg) translateY(-12px) scale(1.04)}
+.book .bk::after{content:"";position:absolute;top:1.2%;bottom:1.2%;right:-9px;width:10px;transform:rotateY(80deg);transform-origin:left;background:repeating-linear-gradient(90deg,#f4efe4 0 1px,#d9d0bf 1px 2px)}
+.book img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:1px 3px 3px 1px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,8px 10px 14px rgba(20,12,5,.45),2px 2px 4px rgba(20,12,5,.3)}
+.book .gl{position:absolute;inset:0;pointer-events:none;border-radius:1px 3px 3px 1px;background:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.22) 52%,rgba(255,255,255,0) 66%),linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.18) 2.5%,rgba(0,0,0,0) 5%)}
+.book .tip{position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 4px;opacity:0;transition:.25s;white-space:nowrap;background:#fbf8f1;color:#1c1c1c;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.25);pointer-events:none}
+.book:hover .tip,.book:focus-visible .tip{opacity:1;translate:-50% 0}
+.book.blank{cursor:default}
+.book.blank .bk{transform:rotateY(-12deg)!important}
+.book.blank .bk::after{display:none}
+.book.blank .face{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10%;border:1.5px dashed rgba(245,240,231,.55);color:rgba(245,240,231,.85);font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(11px,1.2vw,15px);line-height:1.6}
+.shint{margin:14px 0 0;font-size:13px;color:var(--sub);text-align:center}
+
+/* reader */
+.reader{position:fixed;inset:0;z-index:50;background:rgba(15,25,28,.55);display:none;overflow-y:auto;overscroll-behavior:contain;backdrop-filter:blur(3px)}
+.reader.open{display:block}
+.rpaper{position:relative;max-width:980px;margin:clamp(0px,3vw,40px) auto;background:#fbf8f1;color:#1c1c1c;min-height:100%;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.rclose{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px clamp(16px,4vw,40px);background:rgba(251,248,241,.94);border-bottom:1px solid #e3dccf;backdrop-filter:blur(6px)}
+.rclose span{font:12px "Archivo Black",sans-serif;letter-spacing:.06em;color:#6b665f}
+.rclose button{width:44px;height:44px;border-radius:50%;border:1px solid #1c1c1c;background:none;color:#1c1c1c;display:grid;place-items:center}
+.rclose button:hover{background:#1c1c1c;color:#fbf8f1}
+.rhead{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,4vw,48px) clamp(16px,5vw,56px);background:linear-gradient(#f1ece2,#fbf8f1)}
+.rhead img{width:100%;height:auto;display:block;box-shadow:10px 14px 28px rgba(40,25,10,.3),0 0 0 1px rgba(0,0,0,.05)}
+.rno{font:12px "Archivo Black",sans-serif;letter-spacing:.08em;color:var(--c)}
+.rhead h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(28px,4.4vw,46px);line-height:1.3;margin:10px 0 8px;text-wrap:balance}
+.rsub{font-family:"Shippori Mincho B1",serif;font-size:clamp(15px,1.8vw,18px);margin:0;color:#4b4740}
+.rlead{font-size:15px;line-height:1.9;margin:18px 0 0;padding-top:16px;border-top:2px solid var(--c)}
+.rbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.rbtns button,.rbtns a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #1c1c1c;background:none;color:#1c1c1c}
+.rbtns button{background:#1c1c1c;color:#fbf8f1}
+.rprof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0 clamp(16px,5vw,56px);padding:18px 0;border-top:1px solid #1c1c1c;border-bottom:1px solid #1c1c1c}
+.rprof b{font:12px "Archivo Black",sans-serif;letter-spacing:.06em;color:var(--c);padding-top:3px}
+.rprof p{margin:0;font-size:14px;line-height:1.8}
+.rchap{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 clamp(16px,5vw,56px);padding:14px 0;font-size:13px;font-weight:700}
+.rchap a{text-decoration:none;color:#1c1c1c}.rchap a:hover{text-decoration:underline}
+.rchap span{color:#8a847b;font-weight:500;margin-left:4px}
+.rtext{max-width:700px;margin:0 auto;padding:12px clamp(16px,4vw,24px) 40px;font-size:16px;line-height:2}
+.rtext h3{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(20px,2.4vw,24px);line-height:1.5;margin:48px 0 18px;padding-top:18px;border-top:1px solid #1c1c1c}
+.rtext h3:first-child{margin-top:16px}
+.rtext h3 time{font:12px "Archivo Black",sans-serif;color:var(--c)}
+.rtext .q{margin:0 0 1.15em}
+.rtext .q b{font-size:12px;font-weight:900;margin-right:.8em;letter-spacing:.04em}
+.rtext .q p{display:inline;margin:0}
+.rtext .q.y{color:#6b665f}.rtext .q.u b{color:var(--c)}
+.rtext .pull{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(21px,3vw,28px);line-height:1.55;margin:36px auto;max-width:20em;text-align:center;text-wrap:balance;padding:18px 0}
+.rtext .pull::before,.rtext .pull::after{content:"";display:block;width:48px;height:5px;margin:0 auto;background:var(--c)}
+.rtext .pull::before{margin-bottom:16px}.rtext .pull::after{margin-top:16px}
+.rnote{max-width:700px;margin:0 auto;padding:16px clamp(16px,4vw,24px) 0;font-size:12.5px;color:#6b665f;border-top:1px dashed #b9b2a6}
+.rnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:700px;margin:32px auto 0;padding:0 clamp(16px,4vw,24px) 48px}
+.rnav button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #d8d1c4;background:#fff;padding:10px;border-radius:6px;color:#1c1c1c;min-height:44px}
+.rnav button:last-child{flex-direction:row-reverse;text-align:right}
+.rnav img{width:44px;height:auto;flex:none;box-shadow:2px 3px 6px rgba(0,0,0,.2)}
+.rnav small{display:block;font-size:11px;color:#8a847b}
+.rnav b{font-family:"Shippori Mincho B1",serif;font-size:14px}
+body.lock{overflow:hidden}
+@media(max-width:700px){
+  .rhead{grid-template-columns:minmax(0,1fr)}.rhead img{max-width:200px;margin:0 auto}
+  .rprof{grid-template-columns:minmax(0,1fr)}
+  .rnav{grid-template-columns:minmax(0,1fr)}
+}
+
+.mag{padding-bottom:40px}
+.partner-pill{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:700;color:var(--hsub)}
+.partner-pill span{font:10px "Archivo Black",sans-serif;letter-spacing:.08em;color:var(--hero);background:var(--pink);padding:3px 8px;border-radius:999px}
+.collab{background:var(--paper);border-bottom:1px solid color-mix(in srgb,var(--line) 15%,transparent)}
+.cgrid{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(32px,5vw,56px)}
+.cart{aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px var(--bg),0 0 0 7px color-mix(in srgb,var(--line) 20%,transparent),0 16px 30px rgba(40,30,20,.18)}
+.cart img{width:100%;height:100%;object-fit:cover;display:block}
+.ckick{font:12px "Archivo Black",sans-serif;letter-spacing:.08em;color:var(--accent)}
+.collab h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(24px,3.4vw,36px);line-height:1.3;margin:6px 0 12px}
+.collab p{margin:0;max-width:40em;font-size:15px;line-height:1.9}
+.collab .csub{margin-top:8px;font-size:13px;color:var(--sub)}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cbtns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.cbtns a.ghost{background:none;color:var(--ink)}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}.cart{width:140px}}
+/* jackets */
+.jk{background:radial-gradient(120% 80% at 50% 0%,var(--hero) 0 50%,var(--hero2) 100%);color:var(--hink);padding:clamp(48px,6vw,80px) 0 clamp(56px,7vw,96px)}
+.jhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:12px;border-bottom:4px solid var(--hink)}
+.jhead h2{margin:0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(40px,7vw,84px);line-height:.9}
+.jhead h2 small{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:.24em;margin-left:.4em;vertical-align:.25em}
+.jhead p{margin:0;font-size:13px;color:var(--hsub);max-width:22em;text-align:right;line-height:1.6}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(210px,28%),1fr));max-width:980px;margin-inline:auto;gap:40px 34px;margin-top:40px}
+.jc{border:0;background:none;padding:0;text-align:left;color:inherit;display:flex;flex-direction:column;justify-content:flex-start;align-self:start}
+.case{position:relative;aspect-ratio:1.12/1;margin-top:14%}
+.case .dsc{position:absolute;left:12%;top:4%;width:84%;aspect-ratio:1;border-radius:50%;transition:transform .5s cubic-bezier(.3,.1,.2,1);
+  background:radial-gradient(circle closest-side,transparent 0 12.5%,rgba(230,236,242,.5) 13% 31%,#bfc6cd 31.5% 33%,transparent 33.5%),var(--art) center/cover;
+  -webkit-mask:radial-gradient(circle closest-side,transparent 0 12.3%,#000 12.7%);mask:radial-gradient(circle closest-side,transparent 0 12.3%,#000 12.7%);filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.case .fr{position:absolute;inset:0;background:#e9edf0;border-radius:3px;overflow:hidden;box-shadow:0 18px 30px rgba(0,0,0,.4),0 3px 8px rgba(0,0,0,.25);transition:transform .4s}
+.case .fr img{position:absolute;top:2.5%;right:2.5%;height:95%;width:auto;aspect-ratio:1;object-fit:cover}
+.case .fr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10.5%;z-index:2;background:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 2px,rgba(150,160,170,.55) 2px 4px),linear-gradient(90deg,#9aa4ad,#e4e8eb 45%,#b7c0c8);box-shadow:inset -1px 0 0 rgba(0,0,0,.25)}
+.case .fr::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.45) 0 12%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,.18) 74%,rgba(255,255,255,0) 86%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.jc:hover .dsc,.jc:focus-visible .dsc{transform:translateY(-34%) rotate(40deg)}
+.jc:hover .fr{transform:translateY(4px)}
+.jc .meta{display:flex;gap:10px;align-items:baseline;margin-top:16px;font-size:13px;line-height:1.5}
+.jc .meta b{font:13px "Archivo Black",sans-serif;color:var(--pink);flex:none}
+.jc .meta span{font-weight:700}
+.jc .meta small{display:block;font-size:12px;color:var(--hsub);font-weight:500}
+@media(max-width:600px){.rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}.jhead p{text-align:left}.jc .meta{font-size:12px}}
+/* episodes */
+.eps{padding:clamp(40px,6vw,72px) 0;background:var(--paper)}
+.eps h2{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(28px,4vw,44px);margin:0;line-height:1}
+.eps h2 small{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:.36em;margin-left:.5em;vertical-align:.2em}
+.eps>.wrap>p{margin:8px 0 26px;color:var(--sub);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:28px 22px}
+.ep{text-align:left;border:0;background:none;padding:0}
+.ep .c{aspect-ratio:1;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 12px 26px rgba(40,30,20,.16);transition:transform .3s}
+.ep:hover .c{transform:translateY(-4px)}
+.ep .c img{display:block;width:100%;height:100%}
+.ep h4{font-size:14px;line-height:1.5;margin:12px 0 2px;font-weight:700}
+.ep span{font-size:12px;color:var(--sub)}
+footer{background:var(--hero2);color:var(--hink);padding:48px 0 40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer .logo img{height:32px}
+footer p{font-size:14px;margin:14px 0 0;max-width:30em;opacity:.85}
+footer ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;font-size:14px}
+footer small{grid-column:1/-1;opacity:.6;font-size:12px}
+
+@media(max-width:860px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .spread .ph figcaption{position:static;padding:8px 16px 0}
+  .opener{grid-template-columns:minmax(0,1fr)}
+  .opener .vt{writing-mode:horizontal-tb;max-height:none;font-size:clamp(26px,7vw,34px);order:-1}
+  .opener .vt em{background:linear-gradient(transparent 62%,var(--pink) 62%)}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  header .top{height:58px}.date small{display:none}
+  .hero{height:clamp(520px,calc(100svh - 104px),720px)}
+  .now{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;padding:4px 10px 0}.arw{width:40px;height:40px}
+  .profile{grid-template-columns:minmax(0,1fr)}
+  .masthead p{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.cd,.cd .disc{transition:none}.cd.playing .rot{animation:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <header class="wrap">
+    <div class="top">
+      <button class="menu" aria-label="メニュー"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 2h20M1 9h12M1 16h20"/><circle cx="17.5" cy="9" r="3"/></svg></button>
+      <a class="logo" href="#top"><img src="logo/logo-white.svg" alt="早稲田B面"></a>
+      <div class="date"><b id="dt">--.--</b><small id="dw">---<br>2026</small></div>
+    </div>
+    <nav class="cat" aria-label="カテゴリ">
+      <ul>
+        <li><a href="#listen">LISTEN<small>聴く</small></a></li>
+        <li><a href="#read">READ<small>読む</small></a></li>
+        <li><a aria-disabled="true">MEET<small>会う</small></a></li>
+        <li><a aria-disabled="true">EAT<small>食べる</small></a></li>
+        <li><a aria-disabled="true">WALK<small>歩く</small></a></li>
+        <li><a aria-disabled="true">LEARN<small>学ぶ</small></a></li>
+        <li><a aria-disabled="true">WORK<small>働く</small></a></li>
+        <li><a aria-disabled="true">OB・OG<small>先輩</small></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="listen" aria-label="わせだPod">
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+    <div class="stage" id="stage"></div>
+    <div class="now">
+      <button class="arw" id="prev" aria-label="前の盤"><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6H2M6 1 1 6l5 5"/></svg></button>
+      <div>
+        <div class="no" id="ino">#001</div>
+        <h1 id="ititle">「公園」の中に見る地域活性のヒント</h1>
+        <p id="iguest">人間科学部3年・湯浅さん</p>
+      </div>
+      <button class="arw" id="next" aria-label="次の盤"><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h13M10 1l5 5-5 5"/></svg></button>
+    </div>
+    <div class="partner-pill"><span>PODCAST</span>わせだPod と連携しています</div>
+    <div class="player">
+      <div class="pbar" id="pbar">
+        <button class="pp" id="pp" aria-label="再生"><svg id="ppi" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg></button>
+        <div><div class="t" id="pt">CDを押すと、わせだPodが流れます</div><div class="bar" id="pbarline"><i id="prog"></i></div></div>
+        <span class="tm" id="ptm">0:00</span>
+        <div class="msg" id="pmsg"></div>
+      </div>
+    </div>
+    <audio id="au" preload="none"></audio>
+  </section>
+</div>
+
+<main id="top">
+<section class="collab" id="podcast" aria-label="わせだPodとの連携">
+  <div class="wrap cgrid">
+    <div class="cart"><img src="covers/art-00.jpg" alt="わせだPodのマイクのイラスト"></div>
+    <div>
+      <div class="ckick">PODCAST PARTNER</div>
+      <h2>早稲田B面 × わせだPod</h2>
+      <p>早稲田B面のPodcastは、早稲田生へのインタビュー番組『わせだPod』と連携しています。番組で語られた声は、トップのCDからそのまま聴けて、READの本棚では一冊ずつ記事として読めます。</p>
+      <p class="csub">わせだPod：早稲田大学に通う学生たちの、リアルなキャンパスライフに迫るインタビュー番組。パーソナリティはYama。</p>
+      <div class="cbtns"><a href="https://listen.style/p/wasedapod">LISTENで番組を聴く</a><a href="#read" class="ghost">記事を読む ↓</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="mag" id="read" aria-label="記事">
+  <div class="wrap">
+    <div class="masthead">
+      <h2>READ<small>読む</small></h2>
+      <p>早稲田B面文庫<br>わせだPodで語られた言葉を、一冊ずつ。</p>
+    </div>
+    <div class="case-shelf" id="shelf"></div>
+    <p class="shint">本を選ぶと、記事が開きます。</p>
+
+    
+  </div>
+</section>
+
+
+<section class="jk" id="jackets" aria-label="CDジャケット一覧">
+  <div class="wrap">
+    <div class="jhead">
+      <h2>JACKETS<small>ジャケット一覧</small></h2>
+      <p>連携Podcast『わせだPod』の全エピソード。ケースを押すと、トップの盤が回って流れます。</p>
+    </div>
+    <div class="rack" id="rack"></div>
+  </div>
+</section>
+</main>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="記事"><div class="rpaper" id="rpaper"></div></div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><img src="logo/logo-white.svg" alt="早稲田B面"></a>
+      <p>早稲田の現役生と卒業生が、いっしょにつくるメディア。キャンパスのA面には載らない、もうひとつの早稲田を少しずつ。</p>
+      <p>Podcastは、早稲田生インタビュー番組『わせだPod』と連携しています。</p>
+    </div>
+    <ul>
+      <li><a href="#listen">聴く</a></li><li><a href="#read">読む</a></li>
+      <li><a href="https://listen.style/p/wasedapod">連携Podcast：わせだPod（LISTEN）</a></li><li>おたより・出演希望（準備中）</li>
+      <small>© 早稲田B面</small>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+const A='https://cdn.listen.style/p/01jy76eemtj1n738mnx0r2kmz8/audio/';
+const L='https://listen.style/p/wasedapod/';
+const EP=[
+ {n:'#001',ep:1,img:'covers/cover-01.jpg',t:'「公園」の中に見る地域活性のヒント',g:'人間科学部3年・湯浅さん',v:'公園は\n全部含んでいた',d:'23:28',id:'tolaeb9e',a:'vEjRKTM6jo0OhE7A_mygiVRyiEA3sYdswh3EL3HSw3txJbcSoAdSylOvk',read:true},
+ {n:'#002',ep:2,img:'covers/cover-02b.jpg',t:'副専攻から見る社会課題／農村デザイン',g:'社会科学部3年・吉田さん',v:'つながっている\n課題',d:'35:06',id:'ig9tbejp',a:'7icierXJdAZwwk1k_9jeWT39AodXHua5qGL5k9pP1AJ1cC8NoNcs7HhzQ'},
+ {n:'#003',ep:3,img:'covers/cover-03.jpg',t:'Precious Plastic Waseda立ち上げ',g:'人間科学部2年・土田さん',v:'プラごみを\nもう一度',d:'31:27',id:'vyp78brq',a:'cH1pDnjlQjq1Hp4D_S8TTcBbXFqGihRms1gOCHAVMVIv4zdq9t6TzPWLy'},
+ {n:'#004',ep:4,img:'covers/cover-04.jpg',t:'ゴミ拾いを通して人と繋がる',g:'ロータリーの会 代表・三好さん',v:'ゴミ拾いで\n繋がる',d:'31:16',id:'wb8fnhtf',a:'J2r5oGjU4sw2fXk5_eR3qLHre33RzdM4EWT5ydRd2fqfmJrc8R5FjhGcn'},
+ {n:'#005',ep:5,img:'covers/cover-05.jpg',t:'ワセダタウンマガジンで繋がる地域のお店',g:'まっちワーク 副代表・北川さん',v:'溢れ出る\n早稲田愛',d:'28:39',id:'lmgrqfae',a:'a4GSpu4xOCCYlJa2_C9hjHA2ppIwbWD2G9StNBWctneZis3ffP7JupSCB'},
+ {n:'#006',ep:6,img:'covers/cover-06.jpg',t:'地域通貨を用いた早稲田活性',g:'アトム通貨 代表・福田さん',v:'まちを回す\nお金',d:'33:36',id:'m0gtxunp',a:'BRdQ4e66vs6f6ehK_epMJNqP6YaMYSOQhQDX5wieVj8H8iCBqemenh1Xk'},
+ {n:'#007',ep:7,img:'covers/cover-07.jpg',t:'挑戦するきっかけを与えるYouTube',g:'映像制作クリエイター・ぼてぃさん',v:'挑戦の\nきっかけ',d:'26:40',id:'vd461wnv',a:'J41PyMhZNPOVDLp5_JY3aBeb2wqggcuje9vXO4dNrwwHqqxjEJHYKOygT'},
+ {n:'#008',ep:8,img:'covers/cover-08.jpg',t:'地域連携ワークショップ体験談（岩手県田野畑村）',g:'松浦さん・鴛海さん',v:'田野畑村で\n考えた',d:'34:13',id:'k2ipxtm9',a:'SbdqDMoM1o2S1kOX_BBmc2ICq0dI3Faoz9ha3QYSNV656OnqL5XJXY26a'},
+ {n:'#000',ep:0,img:'covers/cover-00.jpg',t:'早稲田生をインタビューする「わせだPod」始まります！',g:'予告編',v:'わせだPod\n始まります',d:'01:00',id:'so6ifcyh',a:'rqvYzDrn77oAZKWm_4RM86whFn19eqoawQT91HKpbMCvxWLmAAv6P727Y'}
+];
+
+EP.forEach(e=>e.art=e.img.replace('cover-','art-'));
+const stage=document.getElementById('stage');
+stage.innerHTML=EP.map((e,i)=>`<button class="cd" data-i="${i}" aria-label="${e.n} ${e.t}"><span class="disc"><span class="dm"><span class="rot"><i style="--art:url(${e.art})"></i></span><span class="sheen"></span></span></span><span class="jacket"><img src="${e.img}" alt=""></span></button>`).join('');
+
+// 早稲田B面文庫：本と記事
+const BOOKS={
+ 1:{t:'木陰のまちづくり',s:'公園は、わたしの興味をすべて含んでいた',c:'#6f9a5a',p:'人間科学部3年。長崎県生まれ、神奈川県育ち。まちづくり・心理学・空間デザインを学び、まっちワーク、ロータリーの会、環境ロドリゲスで活動。公園を管理するNPOで約8ヶ月インターン。',l:'6つのサークルに入って3つに絞った1年目。「椅子の形」から人の行動を考える環境デザインゼミ。そして8ヶ月の公園インターンで見つけた、まちづくりのもう一本の軸。'},
+ 2:{t:'つながっている<br>課題',s:'差別・環境・農村を横断して学ぶ',c:'#c98a3a',p:'社会科学部3年。神奈川県出身。サステナビリティ学と、全学副専攻でコリア研究を学ぶ。環境ロドリゲスで商品開発部門のリーダー。ゼミは農村デザイン研究（獣害対策班）。',l:'差別、環境、農村。別々に見える社会課題は、実はつながっている。廃材から商品をつくり、韓国を学び、耕作放棄地を考える吉田さんが語る「横断する学び」。'},
+ 3:{t:'プラスチックは二度生まれる',s:'行動心理学とリサイクルの実験室',c:'#4f8fb5',p:'人間科学部2年。東京都調布市出身。高校でアントレプレナーシップ教育を受け、環境問題と人間の行動に関心を持つ。環境ロドリゲスの中でPrecious Plastic Wasedaを立ち上げる。',l:'環境に興味がない人にも、どうしたら行動してもらえるのか。高校時代の挫折から行動心理学へ。大学1年の秋にPrecious Plastic Wasedaを立ち上げた土田さんの「体験で意識を変える」実験。'},
+ 4:{t:'拾うたびに、<br>街と出会う',s:'ゴミ拾いから見える社会課題の多角形',c:'#7c8a9c',p:'文化構想学部3年。東京都練馬区出身。高田馬場駅前ロータリーの清掃を続けるロータリーの会の代表。ゼミでは倫理学を学ぶ。100キロハイク完歩。',l:'1日にタバコ1000本が捨てられる場所で、週に何度もゴミを拾う。悪者にするのではなく歩み寄る。ロータリーの会代表・三好さんが、清掃と倫理学のあいだで考え続けていること。'},
+ 5:{t:'この街の店を、<br>メディアで繋ぐ',s:'溢れ出る早稲田愛',c:'#b55a4a',p:'教育学部 国語国文学科3年。千葉県船橋市出身。まっちワーク副幹事長として7つの商店街と連携し、フリーペーパー「ワセダタウンマガジン」を担当。',l:'早稲田は、学生と地域が作り上げる街。7つの商店街とイベントをつくり、毎月フリーペーパーを届ける。まっちワーク副幹事長・北川さんの、あふれ出る早稲田愛。'},
+ 6:{t:'めぐるお金の物語',s:'地域通貨が早稲田のまちを動かす',c:'#b8962e',p:'商学部2年。広島県出身。早稲田・高田馬場で使える地域通貨「アトム通貨」の学生団体で幹事長を務める。釣りの会にも所属。',l:'早稲田と高田馬場だけで使えるお金がある。メンバー4、5人の危機から20人へ。2年生で幹事長になった福田さんが語る、地域通貨のしくみとこれから。'},
+ 7:{t:'挑戦は、<br>画面の向こうから',s:'早稲田在住クリエイターの次の一手',c:'#4a5f6a',p:'三重県出身、社会人4年目。早稲田に住む映像制作クリエイター。憧れの水溜りボンドとの食事という目標をかなえ、現在はカンタさんのチームでチャンネル運用に携わる。',l:'憧れの人とご飯を食べる。その夢をかなえた先で言われた「依存しないぼてぃを見たい」。早稲田に住むクリエイターが次に始める、毎日走る動画のこと。'},
+ 8:{t:'海の村で、<br>問いを拾う',s:'岩手県田野畑村・地域連携ワークショップ',c:'#2f7f8a',p:'松浦さん：国際教養学部1年。愛媛県生まれ、転勤で大阪・横浜・バンコク・茨城に暮らす。／鴛海さん：文学部1年。埼玉県出身、自動車部。',l:'東京から5、6時間。コンビニのない村で、山地酪農の山を歩き、ツアーを考えた3泊4日。大学の地域連携ワークショップに参加した1年生2人が持ち帰ったもの。'},
+ 0:{t:'5万人、5万通り',s:'わせだPod、はじまりの一冊',c:'#c2475a',p:'わせだPodパーソナリティ。早稲田大学の卒業生で、卒業後に早稲田への愛着が増したことから、学生と卒業生をつなぐ番組を始める。群馬県高崎市在住。',l:'履修の戦略、サークルの人間関係、ワセメシ、そして思わぬ留年。毎回ひとりの早稲田生にフォーカスする『わせだPod』の、1分間の予告編。'}
+};
+const NAMES={0:'Yama',1:'湯浅さん',2:'吉田さん',3:'土田さん',4:'三好さん',5:'北川さん',6:'福田さん',7:'ぼてぃさん',8:'松浦さん・鴛海さん'};
+const ORDER=[1,2,3,4,5,6,7,8,0];
+const byEp=n=>EP.find(e=>e.ep===n);
+EP.forEach(e=>e.book='books/book-'+String(e.ep).padStart(2,'0')+(e.ep===2?'b':'')+'.jpg');
+
+const shelfEl=document.getElementById('shelf');
+const bookHTML=e=>{const b=BOOKS[e.ep];return `<button class="book" data-ep="${e.ep}" style="--c:${b.c}" aria-label="『${b.t.replace('<br>','')}』${NAMES[e.ep]}。記事を読む"><span class="bk"><img src="${e.book}" alt="" loading="lazy"><span class="gl"></span></span><span class="tip">記事を読む</span></button>`;};
+const blankHTML=`<div class="book blank" aria-hidden="true"><span class="bk"><span class="face">次の一冊は、<br>あなたの話。</span></span></div>`;
+let lastCols=0;
+const buildShelf=()=>{
+  const W=shelfEl.clientWidth;if(!W)return;
+  const cols=W>=1000?5:W>=760?4:W>=500?3:2;
+  const inner=W*.87,bw=Math.min(inner/cols*.68,190),rowH=(bw*1.5+34)/.83;
+  shelfEl.style.setProperty('--bw',bw+'px');
+  if(cols!==lastCols){
+    const items=ORDER.map(n=>bookHTML(byEp(n))).concat([blankHTML]);let rows='';
+    for(let i=0;i<items.length;i+=cols)rows+=`<div class="srow"><div class="sitems" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${items.slice(i,i+cols).join('')}</div></div>`;
+    shelfEl.innerHTML=`<div class="scap"></div>${rows}<div class="sbase"></div>`;lastCols=cols;
+  }
+  shelfEl.querySelectorAll('.srow').forEach(r=>r.style.height=rowH+'px');
+};
+const sro=new ResizeObserver(buildShelf);sro.observe(shelfEl);
+shelfEl.addEventListener('click',ev=>{const b=ev.target.closest('button.book');if(b)location.hash='book-'+b.dataset.ep;});
+
+// reader
+const reader=document.getElementById('reader'),rp=document.getElementById('rpaper');
+const cache={};
+const getArticle=async n=>{if(cache[n])return cache[n];try{const r=await fetch('articles/ep-'+n+'.html');if(!r.ok)throw 0;cache[n]=await r.text();}catch(e){cache[n]='<p>記事を読み込めませんでした。時間をおいて開き直してください。</p>';}return cache[n];};
+const openBook=async n=>{
+  const e=byEp(n),b=BOOKS[n];if(!e)return;
+  const idx=ORDER.indexOf(n),pv=byEp(ORDER[(idx+ORDER.length-1)%ORDER.length]),nx=byEp(ORDER[(idx+1)%ORDER.length]);
+  rp.style.setProperty('--c',b.c);
+  rp.innerHTML=`<div class="rclose"><span>WASEDA B-SIDE BOOKS · No.${String(n).padStart(3,'0')}</span><button id="rx" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>
+  <header class="rhead"><img src="${e.book}" alt="『${b.t.replace('<br>','')}』の表紙"><div><div class="rno">わせだPod #${n} ／ ${e.d}</div><h2>${b.t}</h2><p class="rsub">${b.s}</p><p class="rlead">${b.l}</p>
+  <div class="rbtns"><button id="rplay"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>この回を聴く</button><a href="${L+e.id}">LISTENで聴く</a></div></div></header>
+  <div class="rprof"><b>PROFILE</b><p><strong>${NAMES[n]}</strong>　${b.p}</p></div>
+  <nav class="rchap" id="rchap" aria-label="目次"></nav>
+  <article class="rtext" id="rtext"><p>読み込み中…</p></article>
+  <p class="rnote">本記事は、わせだPod #${n} の自動文字起こしをもとに、話者の言葉をそのまま使って構成しています。固有名詞の聞き取り違いを補正し、相づちや言い直し、一部のやりとりを省いています。全編は <a href="${L+e.id}">LISTEN</a> でお聴きいただけます。</p>
+  <div class="rnav"><button data-ep="${pv.ep}"><img src="${pv.book}" alt=""><span><small>前の一冊</small><b>${BOOKS[pv.ep].t.replace('<br>','')}</b></span></button><button data-ep="${nx.ep}"><img src="${nx.book}" alt=""><span><small>次の一冊</small><b>${BOOKS[nx.ep].t.replace('<br>','')}</b></span></button></div>`;
+  reader.classList.add('open');document.body.classList.add('lock');reader.scrollTop=0;
+  rp.querySelector('#rx').addEventListener('click',closeBook);
+  rp.querySelector('#rplay').addEventListener('click',()=>{const i=EP.indexOf(e);go(i);play(i);});
+  rp.querySelectorAll('.rnav button').forEach(x=>x.addEventListener('click',()=>location.hash='book-'+x.dataset.ep));
+  const html=await getArticle(n);const t=rp.querySelector('#rtext');if(!t)return;
+  t.innerHTML=html;
+  const hs=[...t.querySelectorAll('h3')];hs.forEach((h,k)=>h.id='rc'+k);
+  rp.querySelector('#rchap').innerHTML=hs.map((h,k)=>`<a href="#" data-k="${k}">${h.childNodes[0].textContent}<span>${h.querySelector('time')?.textContent||''}</span></a>`).join('');
+  rp.querySelector('#rchap').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();t.querySelector('#rc'+a.dataset.k).scrollIntoView({behavior:'smooth'});});
+};
+const closeBook=()=>{reader.classList.remove('open');document.body.classList.remove('lock');if(/^#book-/.test(location.hash))location.hash='read';};
+reader.addEventListener('click',ev=>{if(ev.target===reader)closeBook();});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&reader.classList.contains('open'))closeBook();});
+const route=()=>{const m=location.hash.match(/^#book-(\d)$/);if(m)openBook(+m[1]);else if(reader.classList.contains('open')){reader.classList.remove('open');document.body.classList.remove('lock');}};
+window.addEventListener('hashchange',route);
+
+rack.innerHTML=EP.slice().sort((a,b)=>(a.ep||99)-(b.ep||99)).map(e=>`<button class="jc" data-i="${EP.indexOf(e)}" aria-label="${e.n} ${e.t}を聴く"><div class="case"><span class="dsc" style="--art:url(${e.art})"></span><span class="fr"><img src="${e.img}" alt="" loading="lazy"></span></div><div class="meta"><b>${e.n}</b><span>${e.t}<small>${e.g}・${e.d}</small></span></div></button>`).join('');
+rack.addEventListener('click',ev=>{const b=ev.target.closest('.jc');if(b)listen(+b.dataset.i);});
+const listen=i=>{go(i);document.getElementById('listen').scrollIntoView({behavior:'smooth'});play(i);};
+const cds=[...stage.querySelectorAll('.cd')];
+let cur=0,size=420,W=1000,H=600,playing=-1;
+
+const layout=()=>{
+  W=stage.clientWidth;H=stage.clientHeight;
+  size=Math.round(Math.max(200,Math.min(H*.86,W*(W<600?.68:.58),560)));
+  stage.style.setProperty('--s',size+'px');
+  place();
+};
+// 中央に1枚、左右の端に隣の盤。弧を描くように沈みながら入れ替わる
+const place=()=>{
+  const n=EP.length;
+  const side=W/2+size*.08; // 隣の盤の中心：画面の端すこし外
+  cds.forEach((el,i)=>{
+    let d=i-cur; if(d>n/2)d-=n; if(d<-n/2)d+=n;
+    const ad=Math.abs(d),sg=Math.sign(d);
+    let x,y,r,s,o;
+    if(d===0){x=0;y=0;r=0;s=1;o=1}
+    else if(ad===1){x=sg*side;y=size*.1;r=sg*7;s=.62;o=1}
+    else{x=sg*(side+size*.9);y=size*.32;r=sg*14;s=.5;o=0}
+    el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+    el.style.opacity=o;el.style.zIndex=10-ad;
+    el.style.pointerEvents=ad>1?'none':'auto';
+    el.classList.toggle('on',d===0);el.tabIndex=d===0?0:-1;
+  });
+  const e=EP[cur];
+  ino.textContent=e.n;ititle.textContent=e.t;iguest.textContent=e.g+'・'+e.d;
+};
+const go=i=>{cur=(i+EP.length)%EP.length;place();};
+
+const au=document.getElementById('au'),pbar=document.getElementById('pbar');
+const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+const setIcon=p=>{ppi.innerHTML=p?'<path d="M3 2h4v12H3zM9 2h4v12H9z"/>':'<path d="M4 2l10 6-10 6z"/>';pp.setAttribute('aria-label',p?'一時停止':'再生');};
+const mark=()=>cds.forEach((el,i)=>el.classList.toggle('playing',i===playing&&!au.paused));
+const fail=()=>{
+  if(playing<0)return;const e=EP[playing];
+  pbar.classList.add('err');
+  pmsg.innerHTML=`音声を再生できませんでした。<a href="${L+e.id}"><b>LISTENで聴く →</b></a>`;
+  setIcon(false);mark();
+};
+const play=i=>{
+  const e=EP[i];
+  if(playing!==i){au.src=A+e.a+'_normalized.mp3';playing=i;pbar.classList.remove('err');}
+  pt.textContent=`わせだPod ${e.n}｜${e.t}`;
+  const p=au.play();if(p&&p.catch)p.catch(fail);
+};
+au.addEventListener('play',()=>{setIcon(true);mark();});
+au.addEventListener('pause',()=>{setIcon(false);mark();});
+au.addEventListener('error',fail);
+au.addEventListener('timeupdate',()=>{ptm.textContent=fmt(au.currentTime)+' / '+EP[playing].d;prog.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';});
+pbarline.addEventListener('click',ev=>{if(!au.duration)return;const r=pbarline.getBoundingClientRect();au.currentTime=(ev.clientX-r.left)/r.width*au.duration;});
+pp.addEventListener('click',()=>{if(playing!==cur)play(cur);else if(au.paused)play(playing);else au.pause();});
+
+stage.addEventListener('click',ev=>{
+  const b=ev.target.closest('.cd');if(!b)return;
+  const i=+b.dataset.i;
+  if(i!==cur){go(i);return;}
+  if(playing===i&&!au.paused)au.pause();else play(i);
+});
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',ev=>{if(ev.target.closest('input,textarea'))return;if(ev.key==='ArrowLeft')go(cur-1);if(ev.key==='ArrowRight')go(cur+1);});
+let sx=null;
+stage.addEventListener('pointerdown',ev=>{sx=ev.clientX;});
+stage.addEventListener('pointerup',ev=>{if(sx===null)return;const dx=ev.clientX-sx;sx=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));});
+let wl=0;stage.addEventListener('wheel',ev=>{if(Math.abs(ev.deltaX)<Math.abs(ev.deltaY))return;ev.preventDefault();const t=Date.now();if(t-wl<500)return;wl=t;go(cur+(ev.deltaX>0?1:-1));},{passive:false});
+
+// カバーと同じ、半透明の四角と斜めの細線
+{const mz=document.getElementById('mosaic');let sd=11;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+const cols=['var(--pink)','var(--mint)'];let h='';
+for(let i=0;i<18;i++){const top=i<8;const x=top?rnd()*100:(i%2?1+rnd()*9:90+rnd()*8);const y=top?2+rnd()*8:18+rnd()*52;
+const z=[10,14,20,26,34][Math.floor(rnd()*5)];h+=`<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${z}px;height:${z}px;background:${cols[i%3]};opacity:${(.22+rnd()*.28).toFixed(2)}"></i>`;}
+h+='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="82" x2="24" y2="58"/><line x1="0" y1="98" x2="34" y2="72"/><line x1="72" y1="44" x2="100" y2="18"/><line x1="80" y1="94" x2="100" y2="74"/></svg>';
+mz.innerHTML=h;}
+
+const now=new Date(),wd=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+dt.textContent=(now.getMonth()+1)+'.'+String(now.getDate()).padStart(2,'0');
+dw.innerHTML=wd[now.getDay()]+'<br>'+now.getFullYear();
+
+const ro=new ResizeObserver(layout);ro.observe(stage);
+route();
+}
+</script>
+</body>
+</html>
