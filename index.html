@@ -180,6 +180,24 @@ body.lock{overflow:hidden}
 .cbtns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
 .cbtns a.ghost{background:none;color:var(--ink)}
 @media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}.cart{width:140px}}
+.banners{background:var(--bg);padding:clamp(24px,3.5vw,40px) 0}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.bn{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(120px,13vw,160px);padding:20px 64px 20px clamp(18px,2.4vw,28px);border-radius:10px;text-decoration:none;overflow:hidden}
+.bn-k{font:11px "Archivo Black",sans-serif;letter-spacing:.1em}
+.bn-t{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin-top:4px}
+.bn-c{font-size:14px;font-weight:700;margin-top:4px}
+.bn-s{font-size:12px;margin-top:6px;opacity:.75}
+.bn-a{position:absolute;right:20px;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;transition:transform .25s}
+.bn-voice{background:radial-gradient(120% 140% at 100% 0%,#a8283c 0,#7d1626 55%,#5e0f1c 100%);color:#fbf3ea;box-shadow:0 12px 26px rgba(94,15,28,.25)}
+.bn-voice .bn-k{color:#f2a5aa}
+.bn-voice .bn-a{background:#fbf3ea;color:#7d1626}
+.bn-voice::after{content:"";position:absolute;right:-30px;bottom:-40px;width:180px;height:180px;border-radius:50%;border:24px solid rgba(255,255,255,.06)}
+.bn-voice:hover .bn-a{transform:translateX(4px)}
+.bn-img{padding:0;background:none;box-shadow:0 12px 26px rgba(40,30,20,.2)}
+.bn-img img{display:block;width:100%;height:100%;object-fit:cover}
+.bn-soon{border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);color:var(--sub)}
+.bn-soon .bn-k{color:var(--sub)}
+@media(max-width:700px){.bgrid{grid-template-columns:minmax(0,1fr)}}
 /* jackets */
 .jk{background:radial-gradient(120% 80% at 50% 0%,var(--hero) 0 50%,var(--hero2) 100%);color:var(--hink);padding:clamp(48px,6vw,80px) 0 clamp(56px,7vw,96px)}
 .jhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:12px;border-bottom:4px solid var(--hink)}
@@ -288,6 +306,22 @@ footer small{grid-column:1/-1;opacity:.6;font-size:12px}
 </div>
 
 <main id="top">
+<section class="banners" aria-label="おすすめ">
+  <div class="wrap bgrid">
+    <a class="bn bn-voice" href="https://dosgozi-beep.github.io/waseda-voice/">
+      <span class="bn-k">PICK UP</span>
+      <span class="bn-t">早稲田ボイス</span>
+      <span class="bn-c">後輩の声を集めて、先輩が答えるサイト</span>
+      <span class="bn-s">運営：エンジフィールド</span>
+      <span class="bn-a" aria-hidden="true">→</span>
+    </a>
+    <div class="bn bn-soon" aria-label="準備中">
+      <span class="bn-k">COMING SOON</span>
+      <span class="bn-t">準備中</span>
+      <span class="bn-c">新しいコンテンツを準備しています</span>
+    </div>
+  </div>
+</section>
 <section class="collab" id="podcast" aria-label="わせだPodとの連携">
   <div class="wrap cgrid">
     <div class="cart"><img src="covers/art-00.jpg" alt="わせだPodのマイクのイラスト"></div>
