@@ -180,48 +180,31 @@ body.lock{overflow:hidden}
 .cbtns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
 .cbtns a.ghost{background:none;color:var(--ink)}
 @media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}.cart{width:140px}}
-.banners{background:var(--bg);padding:clamp(24px,3.5vw,40px) 0}
-.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,540px));justify-content:center;gap:clamp(12px,2vw,24px)}
-.bn{display:block;position:relative;aspect-ratio:2/1;container-type:inline-size;text-decoration:none;border-radius:10px;overflow:hidden;transition:transform .25s,box-shadow .25s}
-a.bn:hover{transform:translateY(-3px)}
-.in{position:absolute;inset:0;display:flex;flex-direction:column}
-/* voice */
-.sv{background:#8C1C2B;color:#fff;padding:4.4cqi 5cqi;gap:2.4cqi;font-family:"Zen Kaku Gothic New",sans-serif}
-.bn:has(.sv){box-shadow:0 10px 22px rgba(94,15,28,.25)}
-.sv::before{content:"";position:absolute;inset:2.2cqi;border:1px solid rgba(184,149,90,.6);pointer-events:none;border-radius:4px}
-.svh{display:flex;align-items:center;gap:2cqi}
-.svh img{width:7.4cqi;height:7.4cqi;filter:brightness(0) invert(1)}
-.svh b{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:5.2cqi;letter-spacing:.12em;line-height:1.1}
-.svh em{font-style:normal;font-size:2.3cqi;font-weight:700;letter-spacing:.06em;padding:.6cqi 1.6cqi;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);margin-left:auto;white-space:nowrap}
-.bub{display:block;border-radius:2.6cqi;padding:1.6cqi 2.6cqi;font-size:2.8cqi;line-height:1.5}
-.bub i{display:block;font-style:normal;font-size:1.9cqi;font-weight:700;letter-spacing:.12em;margin-bottom:.3cqi}
-.bub.q{background:#FAF8F4;color:#1F1A1C;font-family:"Shippori Mincho B1",serif;font-weight:700;margin-right:12cqi}
-.bub.q i{color:#8C1C2B;font-family:"Zen Kaku Gothic New",sans-serif}
-.bub.a{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);margin-left:12cqi}
-.bub.a i{color:#E9D6A8}
-.svf{display:flex;align-items:center;justify-content:space-between;gap:2cqi;margin-top:auto;font-size:2.3cqi;color:#F5E9EA}
-.sv .cta{display:flex;align-items:center;gap:1.2cqi;flex:none;background:#fff;color:#8C1C2B;font-size:2.5cqi;font-weight:700;letter-spacing:.08em;padding:1.3cqi 2.8cqi;border-radius:99px}
-.sv .cta svg{width:3.6cqi;height:1.8cqi}
-/* waselation */
-.sw{background:url(banners/wase-bg.jpg) center/cover;color:#2b2420;font-family:"Kiwi Maru",serif}
-.bn:has(.sw){box-shadow:0 10px 22px rgba(40,30,20,.2)}
-.swsh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,240,.95) 0%,rgba(255,250,240,.88) 50%,rgba(255,250,240,0) 74%)}
-.swt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:1.15cqi;padding:3.4cqi 0 0 5cqi;width:62cqi}
-.sw .tag{background:#8a1c2b;color:#fffaf0;font-size:2.1cqi;letter-spacing:.06em;padding:.6cqi 1.8cqi;border:.35cqi solid #2b2420;border-radius:1cqi;box-shadow:0 .5cqi 0 #2b2420;white-space:nowrap}
-.sw .wlogo{display:inline-grid;font-family:"Dela Gothic One",sans-serif;font-size:7.4cqi;line-height:1.15;letter-spacing:.02em;white-space:nowrap}
+.banners{background:var(--bg);padding:clamp(20px,3vw,32px) 0}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:clamp(10px,2vw,20px)}
+.bn{display:block;position:relative;aspect-ratio:3/1;container-type:inline-size;text-decoration:none;border-radius:10px;overflow:hidden;transition:transform .25s}
+a.bn:hover{transform:translateY(-2px)}
+.in{position:absolute;inset:0;display:flex;align-items:center;gap:4cqi;padding:0 5cqi}
+.in .t{display:flex;flex-direction:column;gap:1.6cqi;flex:1 1 auto;min-width:0;position:relative;z-index:2}
+.in .t>span:last-child{font-size:4.2cqi;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.in .go{flex:none;width:11cqi;height:11cqi;border-radius:50%;display:grid;place-items:center;position:relative;z-index:2}
+.sv{background:#8C1C2B;color:#fff;font-family:"Zen Kaku Gothic New",sans-serif}
+.bn:has(.sv){box-shadow:0 8px 18px rgba(94,15,28,.22)}
+.sv>img{width:14cqi;height:14cqi;flex:none;filter:brightness(0) invert(1)}
+.sv b{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:7.4cqi;letter-spacing:.1em;line-height:1.15;white-space:nowrap}
+.sv .t>span:last-child{color:#F5E9EA}
+.sv .go{background:#fff;color:#8C1C2B}.sv .go svg{width:4.4cqi;height:2.2cqi}
+.sw{background:url(banners/wase-bg.jpg) center 70%/cover;color:#2b2420;font-family:"Kiwi Maru",serif}
+.bn:has(.sw){box-shadow:0 8px 18px rgba(40,30,20,.18)}
+.sw .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,240,.95) 0%,rgba(255,250,240,.9) 58%,rgba(255,250,240,.2) 85%)}
+.sw .wlogo{display:inline-grid;font-family:"Dela Gothic One",sans-serif;font-size:7.6cqi;line-height:1.15;letter-spacing:.02em;white-space:nowrap}
 .sw .wlogo>span{grid-area:1/1;paint-order:stroke fill}
 .sw .lw{color:#fffaf0;-webkit-text-stroke:.24em #fffaf0;transform:translateY(.05em);filter:drop-shadow(0 .04em .05em rgba(0,0,0,.3))}
 .sw .lg{color:#e9b949;transform:translateY(.1em);-webkit-text-stroke:.09em #2b2420}
 .sw .lm{color:#8a1c2b;-webkit-text-stroke:.09em #2b2420}
-.sw .lead{font-size:3.1cqi;line-height:1.4}
-.chips{display:flex;flex-wrap:wrap;gap:1cqi}
-.chips span{font-size:2.1cqi;background:#fff;border:.25cqi solid #2b2420;border-radius:99px;padding:.4cqi 1.6cqi}
-.sw .cta{margin-top:.6cqi;background:#8a1c2b;color:#fffaf0;font-size:2.5cqi;padding:1.2cqi 3cqi;border-radius:99px;border:.35cqi solid #2b2420;box-shadow:0 .6cqi 0 #2b2420;white-space:nowrap}
-.sw img{position:absolute;bottom:-1cqi;filter:drop-shadow(0 .6cqi 1cqi rgba(0,0,0,.25))}
-.sw .cg{right:12cqi;height:44cqi}
-.sw .cb{right:-3cqi;height:48cqi}
-.sw .ck{right:8.5cqi;height:22cqi;z-index:1}
-.sw .note{position:absolute;left:5cqi;bottom:1.4cqi;font-size:1.6cqi;color:#5a4a40;z-index:2}
+.sw .t>span:last-child{font-weight:500}
+.sw .ck{position:absolute;right:16cqi;bottom:-1cqi;height:30cqi;z-index:1;filter:drop-shadow(0 .5cqi .8cqi rgba(0,0,0,.25))}
+.sw .go{background:#8a1c2b;color:#fffaf0;border:.4cqi solid #2b2420;box-shadow:0 .7cqi 0 #2b2420;font-size:3.6cqi}
 @media(max-width:700px){.bgrid{grid-template-columns:minmax(0,1fr)}}
 /* jackets */
 .jk{background:radial-gradient(120% 80% at 50% 0%,var(--hero) 0 50%,var(--hero2) 100%);color:var(--hink);padding:clamp(48px,6vw,80px) 0 clamp(56px,7vw,96px)}
@@ -333,28 +316,19 @@ footer small{grid-column:1/-1;opacity:.6;font-size:12px}
 <main id="top">
 <section class="banners" aria-label="おすすめ">
   <div class="wrap bgrid">
-    <a class="bn" href="https://dosgozi-beep.github.io/waseda-voice/" aria-label="早稲田ボイス：後輩が悩みを投稿し、先輩が答えるサイト。悩みを見てみる">
+    <a class="bn" href="https://dosgozi-beep.github.io/waseda-voice/" aria-label="早稲田ボイス：先輩に、悩みを相談できる">
       <span class="in sv">
-        <span class="svh"><img src="banners/voice-mark.png" alt=""><b>早稲田ボイス</b><em>先輩に聞ける悩み相談サイト</em></span>
-        <span class="bub q"><i>後輩の悩み</i>サークルが多すぎて、何を基準に選べばいい？</span>
-        <span class="bub a"><i>先輩の回答</i>経験者だからこそ、伝えられることがある。</span>
-        <span class="svf"><span>後輩は匿名で投稿、先輩が経験から答える</span><span class="cta">悩みを見てみる <svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 5h20M16 1l4 4-4 4"/></svg></span></span>
+        <img src="banners/voice-mark.png" alt="">
+        <span class="t"><b>早稲田ボイス</b><span>先輩に、悩みを相談できる</span></span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 5h20M16 1l4 4-4 4"/></svg></span>
       </span>
     </a>
-    <div class="bn" role="img" aria-label="ワセレーション：入学前の2ヶ月で大学生活を先取り体験できる、スマホのキャンパスライフシミュレーションゲーム">
+    <div class="bn" role="img" aria-label="ワセレーション：大学生活を、ゲームで先取り">
       <span class="in sw">
-        <span class="swsh"></span>
-        <span class="swt">
-          <span class="tag">キャンパスライフ・シミュレーションゲーム</span>
-          <span class="wlogo" aria-hidden="true"><span class="lw">ワセレーション</span><span class="lg">ワセレーション</span><span class="lm">ワセレーション</span></span>
-          <span class="lead">入学前の2ヶ月で、<br>大学生活を先取り体験。</span>
-          <span class="chips"><span>履修登録</span><span>サークル選び</span><span>はじめてのレポート</span></span>
-          <span class="cta">スマホですぐ遊べる ▶</span>
-        </span>
-        <img class="cg" src="banners/wase-girl.webp" alt="">
-        <img class="cb" src="banners/wase-boy.webp" alt="">
+        <span class="sh"></span>
+        <span class="t"><span class="wlogo" aria-hidden="true"><span class="lw">ワセレーション</span><span class="lg">ワセレーション</span><span class="lm">ワセレーション</span></span><span>大学生活を、ゲームで先取り</span></span>
         <img class="ck" src="banners/wase-okuma.webp" alt="">
-        <span class="note">※架空の大学を舞台にしたゲームです</span>
+        <span class="go" aria-hidden="true">▶</span>
       </span>
     </div>
   </div>
