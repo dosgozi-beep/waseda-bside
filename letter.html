@@ -73,7 +73,10 @@ form[data-mode=guest] .il.only-guest,form[data-mode=letter] .il.only-letter{disp
 .done.show{display:block}
 .done h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,3vw,28px);margin:10px 0 6px}
 .done p{margin:0 auto;max-width:30em;font-size:14px;color:var(--sub)}
+.cpd{margin-top:18px;text-align:left}.cpd summary{cursor:pointer;font-size:13px;color:var(--sub);min-height:44px;display:flex;align-items:center;justify-content:center}
 .copy{white-space:pre-wrap;text-align:left;font-size:13px;line-height:1.8;background:var(--bg);border:1px dashed var(--rule);border-radius:8px;padding:14px 16px;margin:18px 0 0;max-height:260px;overflow:auto}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;margin-top:20px;border-radius:99px;background:var(--hero);color:var(--hink);font-size:16px;font-weight:700;text-decoration:none;letter-spacing:.04em}
+.go:hover{background:var(--hero2)}
 .dbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .dbtns button,.dbtns a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:none;cursor:pointer}
 .dbtns .pri{background:var(--hero);color:var(--hink);border-color:var(--hero)}
@@ -154,10 +157,11 @@ footer a{font-weight:700}
 
   <section class="done" id="done" aria-live="polite">
     <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#1f4b53"/><path d="m17 29 7 7 15-16" fill="none" stroke="#f5f0e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h2 id="doneTitle">内容をまとめました</h2>
-    <p id="doneText"></p>
-    <div class="copy" id="copyBox"></div>
-    <div class="dbtns"><button class="pri" id="copyBtn" type="button">内容をコピー</button><button id="again" type="button">書き直す</button><a href="index.html">トップへ戻る</a></div>
+    <h2 id="doneTitle">あと1ステップで送信です</h2>
+    <p id="doneText">下のボタンからGoogleフォームを開くと、書いた内容が入った状態で表示されます。フォームの「送信」を押して完了してください。</p>
+    <a class="go" id="goForm" href="#" target="_blank" rel="noopener">Googleフォームで送信する →</a>
+    <details class="cpd"><summary>送る内容を確認する</summary><div class="copy" id="copyBox"></div></details>
+    <div class="dbtns"><button id="copyBtn" type="button">内容をコピー</button><button id="again" type="button">書き直す</button><a href="index.html">トップへ戻る</a></div>
   </section>
 
   <section class="faq">
@@ -172,7 +176,14 @@ footer a{font-weight:700}
 <script>
 {
 // 送信先：GoogleフォームやメールなどのURLが決まったらここに設定
-const SEND_URL='';
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSf_mZA8C4f07TieQjuQ8_GJKhKE_GEJlQ2MeZ_Bou41AsHPiA/viewform';
+const E={kind:2001981990,name:1300963521,rel:1763903157,dept:1065692370,ep:1945104605,theme:1201091633,body:1177415259,mail:1963806815,ok:574262822};
+const prefill=()=>{const q=new URLSearchParams({usp:'pp_url'});const add=(k,v)=>{if(v)q.append('entry.'+E[k],v)};
+  add('kind',mode==='guest'?'出演希望':'おたより');add('name',val('name'));
+  add('rel',(document.querySelector('input[name=rel]:checked')||{}).value||'');add('dept',val('dept'));
+  if(mode==='letter'){add('ep',val('ep'));add('ok',$('ok').checked?'紹介OK':'紹介NG');}
+  if(mode==='guest')add('theme',val('theme'));
+  add('body',val('body'));add('mail',val('mail'));return FORM+'?'+q.toString();};
 const f=document.getElementById('f'),done=document.getElementById('done');
 const $=id=>document.getElementById(id);
 let mode='letter';
@@ -207,10 +218,8 @@ const compose=()=>{const rel=(document.querySelector('input[name=rel]:checked')|
   L.push('',val('body'));return L.join('\n');};
 f.addEventListener('submit',e=>{e.preventDefault();if(!check())return;
   const text=compose();$('copyBox').textContent=text;
-  if(SEND_URL){$('doneTitle').textContent='送信ページを開きます';$('doneText').textContent='開いたページで送信を完了してください。';}
-  else{$('doneTitle').textContent='内容をまとめました';$('doneText').textContent='受付窓口は現在準備中です。下の内容をコピーして保存しておいてください。窓口ができしだい、このページでお知らせします。';}
+  $('goForm').href=prefill();
   f.style.display='none';done.classList.add('show');done.scrollIntoView({behavior:'smooth',block:'start'});
-  if(SEND_URL){const a=document.createElement('a');a.href=SEND_URL;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
 });
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('copyBox').textContent);$('copyBtn').textContent='コピーしました';}catch(e){const r=document.createRange();r.selectNodeContents($('copyBox'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyBtn').textContent='選択しました。コピーしてください';}setTimeout(()=>$('copyBtn').textContent='内容をコピー',2500);});
 $('again').addEventListener('click',()=>{done.classList.remove('show');f.style.display='';f.scrollIntoView({behavior:'smooth'});});
