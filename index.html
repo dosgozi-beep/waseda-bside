@@ -152,6 +152,24 @@ nav.cat a:not([aria-disabled=true]):hover{color:var(--pink)}
 .rtext .pull{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(21px,3vw,28px);line-height:1.55;margin:36px auto;max-width:20em;text-align:center;text-wrap:balance;padding:18px 0}
 .rtext .pull::before,.rtext .pull::after{content:"";display:block;width:48px;height:5px;margin:0 auto;background:var(--c)}
 .rtext .pull::before{margin-bottom:16px}.rtext .pull::after{margin-top:16px}
+.rtext .opening h3:first-child{margin-top:16px}
+.rtext h3.sec{font-family:"Shippori Mincho B1",serif;margin-top:56px}
+.toc2{list-style:none;margin:0;padding:0;counter-reset:c}
+.toc2 li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #e6dfd2;line-height:1.7}
+.toc2 time{font:12px "Archivo Black",sans-serif;color:var(--c);padding-top:4px}
+.toc2 b{display:block;font-size:15px}
+.toc2 span{display:block;font-size:14px;color:#6b665f}
+.qts{display:grid;gap:14px}
+.qt{margin:0;padding:20px 22px 16px;background:#fff;border-radius:10px;border-left:5px solid var(--c);box-shadow:0 2px 8px rgba(40,25,10,.06)}
+.qt blockquote{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(17px,2vw,20px);line-height:1.7}
+.qt blockquote::before{content:"「"}.qt blockquote::after{content:"」"}
+.qt figcaption{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:12px;color:#6b665f}
+.qt figcaption time{font:11px "Archivo Black",sans-serif;color:var(--c)}
+.cont{margin:48px 0 8px;padding:28px 20px;text-align:center;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#fbf8f1),#fbf8f1)}
+.cont p{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(18px,2.4vw,22px)}
+.cbtn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.cbtn button,.cbtn a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #1c1c1c;background:none;color:#1c1c1c;cursor:pointer}
+.cbtn button{background:#1c1c1c;color:#fbf8f1}
 .rnote{max-width:700px;margin:0 auto;padding:16px clamp(16px,4vw,24px) 0;font-size:12.5px;color:#6b665f;border-top:1px dashed #b9b2a6}
 .rnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:700px;margin:32px auto 0;padding:0 clamp(16px,4vw,24px) 48px}
 .rnav button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #d8d1c4;background:#fff;padding:10px;border-radius:6px;color:#1c1c1c;min-height:44px}
@@ -528,9 +546,8 @@ const openBook=async n=>{
   <header class="rhead"><img src="${e.book}" alt="『${b.t.replace('<br>','')}』の表紙"><div><div class="rno">わせだPod #${n} ／ ${e.d}</div><h2>${b.t}</h2><p class="rsub">${b.s}</p><p class="rlead">${b.l}</p>
   <div class="rbtns"><button id="rplay"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>この回を聴く</button><a href="${L+e.id}">LISTENで聴く</a></div></div></header>
   <div class="rprof"><b>PROFILE</b><p><strong>${NAMES[n]}</strong>　${b.p}</p></div>
-  <nav class="rchap" id="rchap" aria-label="目次"></nav>
   <article class="rtext" id="rtext"><p>読み込み中…</p></article>
-  <p class="rnote">本記事は、わせだPod #${n} の自動文字起こしをもとに、話者の言葉をそのまま使って構成しています。固有名詞の聞き取り違いを補正し、相づちや言い直し、一部のやりとりを省いています。全編は <a href="${L+e.id}">LISTEN</a> でお聴きいただけます。</p>
+  <p class="rnote">本記事は、わせだPod #${n} の冒頭部分と、本編で語られた言葉の一部を、自動文字起こしをもとに紹介しています。固有名詞の聞き取り違いを補正し、相づちや言い直しを省いています。全編は <a href="${L+e.id}">LISTEN</a> でお聴きいただけます。</p>
   <div class="rnav"><button data-ep="${pv.ep}"><img src="${pv.book}" alt=""><span><small>前の一冊</small><b>${BOOKS[pv.ep].t.replace('<br>','')}</b></span></button><button data-ep="${nx.ep}"><img src="${nx.book}" alt=""><span><small>次の一冊</small><b>${BOOKS[nx.ep].t.replace('<br>','')}</b></span></button></div>`;
   reader.classList.add('open');document.body.classList.add('lock');reader.scrollTop=0;
   rp.querySelector('#rx').addEventListener('click',closeBook);
@@ -538,9 +555,9 @@ const openBook=async n=>{
   rp.querySelectorAll('.rnav button').forEach(x=>x.addEventListener('click',()=>location.hash='book-'+x.dataset.ep));
   const html=await getArticle(n);const t=rp.querySelector('#rtext');if(!t)return;
   t.innerHTML=html;
-  const hs=[...t.querySelectorAll('h3')];hs.forEach((h,k)=>h.id='rc'+k);
-  rp.querySelector('#rchap').innerHTML=hs.map((h,k)=>`<a href="#" data-k="${k}">${h.childNodes[0].textContent}<span>${h.querySelector('time')?.textContent||''}</span></a>`).join('');
-  rp.querySelector('#rchap').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();t.querySelector('#rc'+a.dataset.k).scrollIntoView({behavior:'smooth'});});
+  const c=t.querySelector('.cont');
+  if(c){c.insertAdjacentHTML('beforeend',`<div class="cbtn"><button type="button" class="cplay"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>続きを聴く（${e.d}）</button><a href="${L+e.id}">LISTENで聴く</a></div>`);
+   c.querySelector('.cplay').addEventListener('click',()=>{const i=EP.indexOf(e);go(i);play(i);});}
 };
 const closeBook=()=>{reader.classList.remove('open');document.body.classList.remove('lock');if(/^#book-/.test(location.hash))location.hash='read';};
 reader.addEventListener('click',ev=>{if(ev.target===reader)closeBook();});
