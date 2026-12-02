@@ -292,6 +292,48 @@ a.bn:hover{transform:translateY(-2px)}
 .rc2 .ra{background:#1f2a2c;color:#f2a5aa}
 .rc:hover .ra{transform:translateX(3px)}
 @media(max-width:700px){.rgrid{grid-template-columns:minmax(0,1fr)}.rc{min-height:0}}
+.pickup{background:linear-gradient(170deg,#1f4b53 0%,#2b6670 55%,#3f8a8f 100%);padding:clamp(28px,4vw,44px) 0 clamp(36px,5vw,60px);color:#fff}
+.pkhead{display:flex;align-items:baseline;gap:10px;margin:0 auto 6px;max-width:1080px}
+.pkhead span{font:clamp(22px,3vw,30px)/1 "Archivo Black",sans-serif;letter-spacing:.02em}
+.pkhead small{font-weight:700;font-size:13px;opacity:.8}
+.pkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(14px,2vw,24px);max-width:1080px;margin:0 auto;padding-top:40px}
+.pk{--e:cubic-bezier(.215,.61,.355,1);position:relative;display:block;height:clamp(150px,15vw,184px);background:#fff;color:#1b1b1b;border-radius:24px;text-decoration:none;box-shadow:0 14px 30px rgba(8,30,34,.22);transition:transform .4s var(--e),box-shadow .4s var(--e)}
+a.pk:hover{transform:translateY(-5px);box-shadow:0 20px 38px rgba(8,30,34,.3)}
+.pt{position:absolute;left:clamp(20px,2.6vw,32px);top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:flex-start;z-index:2;max-width:48%}
+.pt b{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(22px,2.6vw,30px);line-height:1.18;letter-spacing:.01em}
+.pt i{font:normal 12px/1 "Archivo Black",sans-serif;letter-spacing:.08em;color:#a5a5a5;margin-top:10px}
+.pt em{font-style:normal;font-size:12px;font-weight:700;color:#666;margin-top:8px;line-height:1.5}
+.tag{font-size:11px;font-weight:900;letter-spacing:.06em;color:#fff;background:#c2475a;border-radius:99px;padding:3px 10px 4px;margin-bottom:8px;line-height:1.3}
+.tag.soon{background:#9a9a9a}
+.pa{position:absolute;right:16px;bottom:16px;width:34px;height:34px;border-radius:50%;background:#9d9d9d;color:#fff;display:grid;place-items:center;z-index:3;transition:background .4s var(--e),transform .4s var(--e)}
+.pa svg{width:16px;height:16px}
+a.pk:hover .pa{background:#c2475a;transform:translateX(2px)}
+.pv{position:absolute;right:0;bottom:0;width:54%;height:calc(100% + 40px);pointer-events:none}
+.pv img,.pv .bub{position:absolute;transition:transform .5s var(--e)}
+/* interview: CD */
+.pk-guest .disc{width:52%;aspect-ratio:1;border-radius:50%;right:12%;top:6%;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,.25);-webkit-mask:radial-gradient(circle,transparent 7%,#000 7.5%);mask:radial-gradient(circle,transparent 7%,#000 7.5%)}
+.pk-guest .jkt{width:54%;aspect-ratio:1;right:32%;top:10%;rotate:-8deg;box-shadow:0 10px 20px rgba(0,0,0,.28);border-radius:3px}
+a.pk-guest:hover .disc{transform:translateX(14%) rotate(40deg)}
+a.pk-guest:hover .jkt{transform:translateY(-4%) rotate(-3deg)}
+/* circle: books */
+.pk-circle .pv img{height:84%;aspect-ratio:2/3;bottom:10%;border-radius:2px 5px 5px 2px;box-shadow:0 10px 18px rgba(0,0,0,.25);transform-origin:50% 100%}
+.pk-circle .b1{right:46%;rotate:-12deg}.pk-circle .b2{right:26%;rotate:-1deg;z-index:1}.pk-circle .b3{right:6%;rotate:10deg}
+a.pk-circle:hover .b1{transform:rotate(-6deg)}a.pk-circle:hover .b3{transform:rotate(6deg)}a.pk-circle:hover .b2{transform:translateY(-6%)}
+/* voice */
+.pk-voice .pt b{color:#8c1c2b}
+.pk-voice .vm{width:58%;right:16%;top:-2%;filter:drop-shadow(0 8px 12px rgba(94,15,28,.25))}
+.pk-voice .bub{border-radius:50%;background:#8c1c2b}
+.pk-voice .bub.b1{width:13%;aspect-ratio:1;right:8%;top:6%;background:#e9b949}
+.pk-voice .bub.b2{width:7%;aspect-ratio:1;right:72%;top:62%;background:#f2a5aa}
+a.pk-voice:hover .vm{transform:rotate(-6deg) scale(1.05)}
+a.pk-voice:hover .bub.b1{transform:translate(10%,-30%)}
+/* game */
+.pk-game{overflow:visible}
+.pk-game::after{content:"";position:absolute;inset:0;border-radius:24px;background:url(banners/wase-bg.jpg) right 60%/cover;-webkit-mask:linear-gradient(90deg,transparent 40%,#000 75%);mask:linear-gradient(90deg,transparent 40%,#000 75%);opacity:.55}
+.pk-game .pv{z-index:1}
+.pk-game .pv img{bottom:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.pk-game .g1{height:104%;right:40%}.pk-game .g3{height:104%;right:4%}.pk-game .g2{height:70%;right:24%;z-index:1}
+@media(max-width:760px){.pkgrid{grid-template-columns:minmax(0,1fr);gap:50px}.pk{height:150px}.pt b{font-size:24px}.pk-game .pt b{font-size:20px}.pk-game .pv{width:46%}.pk-circle .pv{width:50%}}
 /* jackets */
 .jk{background:radial-gradient(120% 80% at 50% 0%,var(--hero) 0 50%,var(--hero2) 100%);color:var(--hink);padding:clamp(48px,6vw,80px) 0 clamp(56px,7vw,96px)}
 .jhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:12px;border-bottom:4px solid var(--hink)}
@@ -404,39 +446,29 @@ footer small{grid-column:1/-1;opacity:.6;font-size:12px}
 </div>
 
 <main id="top">
-<section class="recruit" aria-label="募集">
+<section class="pickup" aria-label="募集とおすすめ">
   <div class="wrap">
-    <div class="rk">WANTED</div>
-    <div class="rgrid">
-      <a class="rc rc1" href="letter.html#guest">
-        <span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span>
-        <span class="rt"><small>インタビュー出演者 募集</small><b>あなたの話を、<br>聞かせてください。</b><em>現役生も卒業生も。わせだPodで話しませんか</em></span>
-        <span class="ra" aria-hidden="true">→</span>
+    <div class="pkhead"><span>PICK UP</span><small>募集とおすすめ</small></div>
+    <div class="pkgrid">
+      <a class="pk pk-guest" href="letter.html#guest">
+        <span class="pt"><span class="tag">募集中</span><b>インタビュー<br>出演者</b><i>INTERVIEW</i></span>
+        <span class="pv"><img class="disc" src="covers/art-01.jpg" alt=""><img class="jkt" src="covers/cover-01.jpg" alt=""></span>
+        <span class="pa" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
       </a>
-      <a class="rc rc2" href="letter.html#circle">
-        <span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h5v14H4zM10 5.5h5v14h-5z"/><path d="m16 6.5 4.2-1.1 3 13.2-4.2 1.1z" transform="translate(-1.5 0)"/></svg></span>
-        <span class="rt"><small>サークル・団体の掲載 募集</small><b>あなたのサークルを、<br>本棚に並べませんか。</b><em>活動のPRに、早稲田B面で紹介します</em></span>
-        <span class="ra" aria-hidden="true">→</span>
+      <a class="pk pk-circle" href="letter.html#circle">
+        <span class="pt"><span class="tag">募集中</span><b>サークル<br>掲載</b><i>CIRCLE PR</i></span>
+        <span class="pv"><img class="b1" src="books/book-03.jpg" alt=""><img class="b2" src="books/book-06.jpg" alt=""><img class="b3" src="books/book-05.jpg" alt=""></span>
+        <span class="pa" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
       </a>
-    </div>
-  </div>
-</section>
-<section class="banners" aria-label="おすすめ">
-  <div class="wrap bgrid">
-    <a class="bn" href="https://dosgozi-beep.github.io/waseda-voice/" aria-label="早稲田ボイス：先輩に、悩みを相談できる">
-      <span class="in sv">
-        <img src="banners/voice-mark.png" alt="">
-        <span class="t"><b>早稲田ボイス</b><span>先輩に、悩みを相談できる</span></span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 5h20M16 1l4 4-4 4"/></svg></span>
-      </span>
-    </a>
-    <div class="bn" role="img" aria-label="ワセレーション：大学生活を、ゲームで先取り">
-      <span class="in sw">
-        <span class="sh"></span>
-        <span class="t"><span class="wlogo" aria-hidden="true"><span class="lw">ワセレーション</span><span class="lg">ワセレーション</span><span class="lm">ワセレーション</span></span><span>大学生活を、ゲームで先取り</span></span>
-        <img class="ck" src="banners/wase-okuma.webp" alt="">
-        <span class="go" aria-hidden="true">▶</span>
-      </span>
+      <a class="pk pk-voice" href="https://dosgozi-beep.github.io/waseda-voice/">
+        <span class="pt"><b>早稲田<br>ボイス</b><i>VOICE</i><em>先輩に、悩みを相談できる</em></span>
+        <span class="pv"><img class="vm" src="banners/voice-mark.png" alt=""><span class="bub b1"></span><span class="bub b2"></span></span>
+        <span class="pa" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <div class="pk pk-game" role="img" aria-label="ワセレーション：大学生活を、ゲームで先取り（準備中）">
+        <span class="pt"><span class="tag soon">準備中</span><b>ワセレーション</b><i>GAME</i><em>大学生活を、ゲームで先取り</em></span>
+        <span class="pv"><img class="g1" src="banners/wase-girl.webp" alt=""><img class="g3" src="banners/wase-boy.webp" alt=""><img class="g2" src="banners/wase-okuma.webp" alt=""></span>
+      </div>
     </div>
   </div>
 </section>
