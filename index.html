@@ -392,6 +392,38 @@ footer small{grid-column:1/-1;opacity:.6;font-size:12px}
   .masthead p{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.cd,.cd .disc{transition:none}.cd.playing .rot{animation:none}}
+/* PICK UP above the fold */
+.hero{height:clamp(440px,calc(100svh - 116px - 222px),760px)}
+.pickup{padding-top:0;background:linear-gradient(180deg,#1f4b53 0%,#2b6670 60%,#3f8a8f 100%)}
+.pkgrid{padding-top:44px;row-gap:60px}
+.pk{height:clamp(140px,13vw,164px)}
+@media(max-width:760px){
+  .hero{height:clamp(480px,calc(100svh - 104px - 196px),700px)}
+  .pickup{padding:4px 0 40px}
+  .pkhead span{font-size:20px}.pkhead small{font-size:11px}
+  .pkgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 10px;padding-top:40px}
+  .pk{height:clamp(128px,36vw,160px);border-radius:18px}
+  .pk-game::after{border-radius:18px;-webkit-mask:linear-gradient(180deg,#000 30%,transparent 75%);mask:linear-gradient(180deg,#000 30%,transparent 75%)}
+  .pt{top:auto;bottom:12px;left:13px;translate:none;max-width:calc(100% - 50px)}
+  .pt b,.pk-game .pt b{font-size:clamp(14px,4.3vw,19px);line-height:1.2;white-space:nowrap}
+  .pt i{font-size:9px;margin-top:5px}
+  .pt em{display:none}
+  .tag{font-size:9px;padding:2px 7px 3px;margin-bottom:5px}
+  .pa{width:26px;height:26px;right:10px;bottom:12px}.pa svg{width:12px;height:12px}
+  .pv,.pk-circle .pv,.pk-game .pv{left:0;right:0;width:auto;top:-34px;bottom:auto;height:calc(50% + 34px)}
+  .pk-guest .jkt{width:auto;height:92%;right:auto;left:16%;top:0}
+  .pk-guest .disc{width:auto;height:84%;right:auto;left:40%;top:6%}
+  .pk-circle .pv img{height:100%;bottom:auto;top:0}
+  .pk-circle .b1{right:auto;left:10%}.pk-circle .b2{right:auto;left:33%}.pk-circle .b3{right:auto;left:56%}
+  .pk-voice .vm{width:auto;height:100%;right:18%;top:0}
+  .pk-voice .bub.b1{width:auto;height:22%;right:8%;top:4%}
+  .pk-voice .bub.b2{display:none}
+  .pk-voice .vm{right:auto;left:50%;translate:-50% 0}
+  .pk-voice .bub.b1{right:auto;left:calc(50% + 44px)}
+  .pk-game .pv{height:calc(62% + 34px)}
+  .pk-game .pv img{bottom:0}
+  .pk-game .g1{height:100%;right:52%}.pk-game .g3{height:100%;right:6%}.pk-game .g2{height:66%;right:32%}
+}
 </style>
 </head>
 <body>
@@ -448,8 +480,7 @@ footer small{grid-column:1/-1;opacity:.6;font-size:12px}
 <main id="top">
 <section class="pickup" aria-label="募集とおすすめ">
   <div class="wrap">
-    <div class="pkhead"><span>PICK UP</span><small>募集とおすすめ</small></div>
-    <div class="pkgrid">
+        <div class="pkgrid">
       <a class="pk pk-guest" href="letter.html#guest">
         <span class="pt"><span class="tag">募集中</span><b>インタビュー<br>出演者</b><i>INTERVIEW</i></span>
         <span class="pv"><img class="disc" src="covers/art-01.jpg" alt=""><img class="jkt" src="covers/cover-01.jpg" alt=""></span>
